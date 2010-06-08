@@ -15,7 +15,7 @@ committed to the svn repository to the /reviews/ top-level directory.
 Reviewer comments are committed as edits on top of the base diff.
 
 By committing the diff to svn, we can use the special syntax to have an
-Issue auto-opened for the review.  The make/codereview.cmake script
+Issue auto-opened for the review.  The codereview.cmake script
 should be used to create the diff and commit it with the proper log message in
 order to open an Issue.  The svn commit email for the diff can also be used
 as a reminder of the review request.
@@ -46,7 +46,7 @@ REVIEWER variable to specify the target reviewer (using his or her Google
 Code username), and the AUTHOR variable to specify your username.  Here's an
 example:
 
-  cmake -DAUTHOR=derek.bruening -DREVIEWER=qin.zhao -DLABEL=i64-cmake-review -P make/codereview.cmake
+  cmake -DAUTHOR=derek.bruening -DREVIEWER=qin.zhao -DLABEL=i64-cmake-review -P codereview.cmake
 
 You'll need to either check out /reviews/ at ../reviews from your trunk/
 checkout with the proposed changes, or point at your /reviews/ checkout
@@ -111,7 +111,7 @@ file.
 === Subsequent Review Iterations ===
 
 A second round of a review can be sent out by repeating the
-make/codereview.cmake invocation, which will open up a new Issue.  The
+codereview.cmake invocation, which will open up a new Issue.  The
 first round's diff and notes will be overwritten but can be easily
 retrieved from the svn repository.
 
