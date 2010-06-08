@@ -2,6 +2,4 @@
 
 = Contributing to Dr. Memory =
 
-We welcome contributions to Dr. Memory.  Please see <a
-href="http://dynamorio.org/drmemory.html">instructions for Contributing to
-Dr. Memory</a>.
+We welcome contributions to Dr. Memory.  Please see [http://dynamorio.org/drmemory.html instructions for Contributing to Dr. Memory].
