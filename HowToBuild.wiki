@@ -5,8 +5,8 @@
 = Components =
 
 The Dr. Memory code base contains two tools:
-# Dr. Memory: memory debugging tool
-# Dr. Heapstat: memory profiling tool
+  # Dr. Memory: memory debugging tool
+  # Dr. Heapstat: memory profiling tool
 
 Which tool to build is determined by whether the TOOL_DR_HEAPSTAT CMake
 variable is enabled.
