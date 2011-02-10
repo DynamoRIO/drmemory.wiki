@@ -1,0 +1,28 @@
+#summary Debugging Dr. Memory.
+
+For the general information about debugging DynamoRIO, please see [http://code.google.com/p/dynamorio/wiki/Debugging its docs].
+This page contains a couple of how-tos with Dr. Memory specifics.
+*TODO* maybe this should be joined to the DR docs as "debugging the DR tools?"
+
+= Windows =
+To run a Dr. Memory process under debugger, you should use the following flags:
+{{{
+drmemory.exe -dr_ops "-no_hide -msgbox_mask 15" <others flags and command>
+}}}
+`-no_hide` shows up the dynamorio.dll in the module list,
+`-msgbox_mask 15` shows message boxes on all DR internal events, including the application start.
+
+When the "Applications started" message box appears, open windbg and attach (F6 or File->Attach) to the PID mentioned in the message.
+
+Then, you need to set the path to you debug build and point windbg where your modules are:
+{{{
+.symfix+ <directory to download windows DLL symbols when needed>
+.sympath <path to your build directory>\bin\debug
+.reload dynamorio.dll=15000000
+.reload drmemorylib.dll=10000000
+}}}
+
+*TODO* add more info
+
+= Linux =
+*TODO*
