@@ -16,13 +16,30 @@ When the "Applications started" message box appears, open windbg and attach (F6 
 
 Then, you need to set the path to you debug build and point windbg where your modules are:
 {{{
-.symfix+ <directory to download windows DLL symbols when needed>
 .sympath <path to your build directory>\bin\debug
+.symfix+ <directory to download windows DLL symbols when needed>
 .reload dynamorio.dll=15000000
 .reload drmemorylib.dll=10000000
 }}}
 
-*TODO* add more info
+== Private Symbols ==
+
+Dr. Memory will load in private symbols from paths specified by the {{{_NT_SYMBOL_PATH}}} environment variable.  Point it at the directory you downloaded the symbols to within windbg.  Eventually Dr. Memory will support downloading them but probably never online (xref issue 143).
+
+E.g., inside windbg:
+{{{
+.symfix c:\src\symbols
+.reload
+<force lazy loading for each module: e.g., U ntdll!RtlFreeHeap>
+<use the lm command to confirm using pdb symbols and not export symbols>
+}}}
+
+And outside in the shell or systemwide or wherever:
+{{{
+set _NT_SYMBOL_PATH=c:\src\symbols
+}}}
+
+== *TODO* add more info ==
 
 = Linux =
 *TODO*
