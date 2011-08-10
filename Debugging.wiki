@@ -7,37 +7,53 @@ This page contains a couple of how-tos with Dr. Memory specifics.
 = Windows =
 To run a Dr. Memory process under debugger, you should use the following flags:
 {{{
-drmemory.exe -dr_ops "-no_hide -msgbox_mask 15" <others flags and command>
+drmemory.exe -dr_ops "-no_hide -msgbox_mask 15" <others flags> -- <command>
 }}}
 `-no_hide` shows up the dynamorio.dll in the module list,
 `-msgbox_mask 15` shows message boxes on all DR internal events, including the application start.
 
 When the "Applications started" message box appears, open windbg and attach (F6 or File->Attach) to the PID mentioned in the message.
 
-Then, you need to set the path to you debug build and point windbg where your modules are:
+Alternatively, you can run
+{{{
+drmemory.exe -dr_ops "-no_hide" -pause_at_assert <others flags> -- <command>
+}}}
+if you only want to attach when an assert fires in the Debug build.
+
+When you're there in windbg, you need to set the path to you debug build and point windbg where your modules are:
 {{{
 .sympath <path to your build directory>\bin\debug
-.symfix+ <directory to download windows DLL symbols when needed>
+.symfix+ C:\src\symbols # <directory to download windows DLL symbols when needed>
 .reload dynamorio.dll=15000000
 .reload drmemorylib.dll=10000000
 }}}
 
 == Private Symbols ==
 
-Dr. Memory will load in private symbols from paths specified by the {{{_NT_SYMBOL_PATH}}} environment variable.  Point it at the directory you downloaded the symbols to within windbg.  Eventually Dr. Memory will support downloading them but probably never online (xref issue 143).
+Dr. Memory will load in private symbols from paths specified by the `_NT_SYMBOL_PATH` environment variable.  Point it at the directory you downloaded the symbols to within windbg.  Eventually Dr. Memory will support downloading them but probably never online (xref issue 143).
 
 E.g., inside windbg:
 {{{
 .symfix c:\src\symbols
 .reload
-<force lazy loading for each module: e.g., U ntdll!RtlFreeHeap>
-<use the lm command to confirm using pdb symbols and not export symbols>
+x *!FOO  # force lazy loading for each module
+lm       # check that "(pdb symbols)" is mentioned for each system library
 }}}
 
 And outside in the shell or systemwide or wherever:
 {{{
 set _NT_SYMBOL_PATH=c:\src\symbols
 }}}
+
+== DMP files ==
+If you can reproduce a Dr. Memory assert in the Debug build, a DMP file would be very helpful.
+Re-run Dr. Memory with `-pause_at_assert` and attach as described above, then type this in windbg:
+{{{
+.dump /ma c:\mypath\issue543.dmp
+}}}
+and get the DMP file. It may take quite a lot of time to write and the file may be pretty large but it's not a big problem as DMP files compress very well.
+
+If you're debugging a custom build, please ZIP the DMP file together with your `<debug>/bin` and `<debug_or_release>/dynamorio` directories so we can have your DLL and PDB files as well. Then, attach the ZIP file to the issue you've filed
 
 == *TODO* add more info ==
 
