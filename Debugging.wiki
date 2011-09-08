@@ -5,29 +5,25 @@ This page contains a couple of how-tos with Dr. Memory specifics.
 *TODO* maybe this should be joined to the DR docs as "debugging the DR tools?"
 
 = Windows =
-To run a Dr. Memory process under debugger, you should use the following flags:
+To attach to a Dr. Memory process with the debugger, it's usually easiest to use the DynamoRIO -msgbox_mask flag which pops up a message box and pauses the app:
 {{{
-drmemory.exe -dr_ops "-no_hide -msgbox_mask 15" <others flags> -- <command>
-# TODO(timurrrr): Add tips on using the DR windbg script instead of -no_hide from
-# http://code.google.com/p/dynamorio/wiki/Debugging
+drmemory.exe -dr_ops "-msgbox_mask 15" <others flags> -- <command>
 }}}
-`-no_hide` shows up the dynamorio.dll in the module list,
 `-msgbox_mask 15` shows message boxes on all DR internal events, including the application start.
 
-When the "Applications started" message box appears, open windbg and attach (F6 or File->Attach) to the PID mentioned in the message.
+Dr. Memory also has options -pause_at_exit, -pause_at_assert (which I normally have on all the time for development with the Dr. Memory Debug build), -pause_at_uninitialized, and -pause_at_unaddressable, each of which pop up message boxes at the appropriate point, allowing for a debugger to be attached.
 
-Alternatively, you can run
+When the desired message box appears, open windbg and attach (F6 or File->Attach) to the PID mentioned in the message.
+
+You'll need to tell windbg where the DynamoRIO, Dr. Memory, and private libraries are located.  DynamoRIO provides a script for this.  You can tell windbg to execute it at startup:
+
 {{{
-drmemory.exe -dr_ops "-no_hide" -pause_at_assert <others flags> -- <command>
+"C:\Program Files (x86)\Debugging Tools for Windows\windbg.exe" -pt 1 -c "$><c:\src\dynamorio\tools\windbg-scripts\load_syms"
 }}}
-if you only want to attach when an assert fires in the Debug build.
 
-When you're there in windbg, you need to set the path to you debug build and point windbg where your modules are:
+Or you can execute the command directly at the windbg prompt:
 {{{
-.sympath <path to your build directory>\bin\debug
-.symfix+ C:\src\symbols # <directory to download windows DLL symbols when needed>
-.reload dynamorio.dll=15000000
-.reload drmemorylib.dll=10000000
+$><c:\src\dynamorio\tools\windbg-scripts\load_syms
 }}}
 
 == Private Symbols ==
@@ -56,6 +52,16 @@ Re-run Dr. Memory with `-pause_at_assert` and attach as described above, then ty
 and get the DMP file. It may take quite a lot of time to write and the file may be pretty large but it's not a big problem as DMP files compress very well.
 
 If you're debugging a custom build, please ZIP the DMP file together with your `<debug>/bin` and `<debug_or_release>/dynamorio` directories so we can have your DLL and PDB files as well. Then, attach the ZIP file to the issue you've filed
+
+== Application Callstack ==
+
+You can get a callstack of the application by pointing windbg at the frame pointer, stack pointer, and pc to use.  A common scenario is when the current windbg frame has a {{{dr_mcontext_t*}}} variable named "mc", and  the pc is inside an app_loc_t var named "loc":
+
+{{{
+kb =@@(mc->ebp) @@(mc->esp) @@(loc->u.addr.pc)
+}}}
+
+The windbg documentation is very good, so look up these commands to learn more.  Note that "@@" switches to C expression mode.
 
 == *TODO* add more info ==
 
