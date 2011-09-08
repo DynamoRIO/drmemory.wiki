@@ -8,6 +8,8 @@ This page contains a couple of how-tos with Dr. Memory specifics.
 To run a Dr. Memory process under debugger, you should use the following flags:
 {{{
 drmemory.exe -dr_ops "-no_hide -msgbox_mask 15" <others flags> -- <command>
+# TODO(timurrrr): Add tips on using the DR windbg script instead of -no_hide from
+# http://code.google.com/p/dynamorio/wiki/Debugging
 }}}
 `-no_hide` shows up the dynamorio.dll in the module list,
 `-msgbox_mask 15` shows message boxes on all DR internal events, including the application start.
