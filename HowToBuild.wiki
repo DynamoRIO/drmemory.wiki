@@ -34,8 +34,8 @@ the Vista SDK (6.1.6000).  We have never tested building from within the
 Visual Studio IDE, but it should work (CMake can generate Visual Studio
 project files as well as Makefiles).  If you try it, please update these
 instructions.  From the command line, set up the path and environment
-variables for Visual Studio as normal (i.e., run the `vcvars` batch file,
-or translate it into cygwin bash).
+variables for Visual Studio as normal: run the `vcvars` batch file, either manually in a cmd shell or by running the Visual Studio Command Prompt which has a Start Menu entry under Visual Studio Tools,
+or translate the vcvars environment variables into cygwin bash.
 
 == Device Driver Kit ==
 
