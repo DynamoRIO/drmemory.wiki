@@ -53,7 +53,7 @@ Alternatively, you can set the NTDLL_LIBPATH CMake variable.
 == CMake ==
 
 You need CMake for Windows (_not_ for Cygwin, as we need to pass paths with
-drive letters to our compiler), at least version 2.6.  You can download a
+drive letters to our compiler), at least version 2.8.  You can download a
 binary installation here:
 
   http://www.cmake.org/cmake/resources/software.html
@@ -168,9 +168,9 @@ cmake-gui ..
 
 Alternatively, `ccmake`, the curses-based GUI, can be used on Linux. 
 
-On Windows, select "NMake Makefiles" (though see below for instructions to
-use "Unix Makefiles") and press the Configure button once; on Linux, press
-Configure and then select "Unix Makefiles" (or, in `ccmake`, press `c` once).
+On Windows, press "Configure" and select "Visual Studio 9 2008" or "Visual
+Studio 8 2005); on Linux, press Configure and then select "Unix Makefiles"
+(or, in `ccmake`, press `c` once).
 
 Now you can select the parameters to configure your build.  The main
 parameters are as follows:
@@ -211,8 +211,13 @@ you can turn off the progress and status messages with this CMake define:
 
 == Building and Installing ==
 
-After the configuration step is complete, type `nmake install` on Windows
-or `make install` on Linux.
+After the configuration step is complete, type `cmake --build .`
+on Windows or `make` on Linux.
+
+For a release build on Windows, you'll need to use:
+{{{
+cmake --build . --config Release
+}}}
 
 == Configuring in Batch Mode ==
 
@@ -223,8 +228,8 @@ On Windows:
 {{{
 mkdir ../build
 cd ../build
-cmake -G"NMake Makefiles" -DCMAKE_BUILD_TYPE=Debug ../src
-nmake install
+cmake -G"Visual Studio 9 2008" -DCMAKE_BUILD_TYPE=Debug ../src
+cmake --build .
 }}}
 
 On Linux:
@@ -232,7 +237,7 @@ On Linux:
 mkdir ../build
 cd ../build
 cmake -DCMAKE_BUILD_TYPE=Debug ../src
-make install
+make
 }}}
 
 Developers may wish to pass `-DCMAKE_VERBOSE_MAKEFILE=1` to CMake in order
