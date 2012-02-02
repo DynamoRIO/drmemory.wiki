@@ -1,4 +1,4 @@
-#summary One-sentence summary of this page.
+#summary Dr. Memory Sheriff duties
 #labels Phase-QA
 
 = Introduction =
@@ -17,6 +17,6 @@ and the result of the above command indicates whose turn it is.
 
 = Duties =
 
-Watch the Dr. Memory and DynamoRIO (non-Chrome) bots and the MFYI Dr. Memory bots.  Analyze failures on the experimental and MFYI waterfalls.
+Watch the Dr. Memory and DynamoRIO (non-Chrome) bots and the FYI Dr. Memory bots.  Analyze failures on the experimental and FYI waterfalls.
 
 The Dr. Memory sheriff doesn't need to fix all old failures b/c many failures have been there a long time.  The hope is that the Dr. Memory sheriff will prevent any new failures as well as will tackle maybe one or two old failures, such that we slowly make progress toward all green bots.
