@@ -9,7 +9,9 @@ We rotate the job of Dr. Memory Sheriff among the developers in order to spread 
 
 One week each, in alphabetical order.  Here's the schedule:
 
-  echo $((`date +%W` % N))
+{{{
+echo $((10#`date +%W` % 3))
+}}}
 
 where N is the number of developers participating.
 List all developer usernames in alphabetical order (0-based)
