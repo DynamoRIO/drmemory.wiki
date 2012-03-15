@@ -11,6 +11,11 @@ Use the Dr. Memory debug build by passing this flag to the front-end:
 -debug
 }}}
 
+If the app is short-running enough, use the debug version of DynamoRIO as well (it is much slower than the release version):
+{{{
+-dr_debug
+}}}
+
 Look in the log file, which is in the same process as the results.txt file but is named
 {{{
 global.<pid>.log
