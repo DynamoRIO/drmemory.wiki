@@ -1,8 +1,17 @@
 #summary Debugging Dr. Memory.
 
-For the general information about debugging DynamoRIO, please see [http://code.google.com/p/dynamorio/wiki/Debugging its docs].
+For general information about debugging DynamoRIO, please see [http://code.google.com/p/dynamorio/wiki/Debugging its docs].
 This page contains a couple of how-tos with Dr. Memory specifics.
 *TODO* maybe this should be joined to the DR docs as "debugging the DR tools?"
+
+= General Tips =
+
+Use the Dr. Memory debug build by passing this flag to the front-end:
+{{{
+-debug
+}}}
+
+Look in the log file, which is in the same process as the results.txt file but is named global.<pid>.log, for warnings and other messages.  You can increase verbosity via the -verbose flag, but only use higher levels for short-running applications.
 
 = Narrowing Down the Source of the Problem =
 
@@ -25,7 +34,7 @@ If you have a reproducible problem where an application does not work properly u
 {{{
 -leaks_only -no_count_leaks -no_track_allocs
 }}}
-If the problem persists with all of the above options to Dr. Memory, try running under plain DynamoRIO.  This requires downloaded [http://code.google.com/p/dynamorio/downloads/list/ the latest DynamoRIO]. 
+If the problem persists with all of the above options to Dr. Memory, try running under plain DynamoRIO.  This requires downloading [http://code.google.com/p/dynamorio/downloads/list/ the latest DynamoRIO]. 
 {{{
 dynamorio/bin32/drrun <application and args>
 }}}
