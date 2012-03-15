@@ -4,6 +4,32 @@ For the general information about debugging DynamoRIO, please see [http://code.g
 This page contains a couple of how-tos with Dr. Memory specifics.
 *TODO* maybe this should be joined to the DR docs as "debugging the DR tools?"
 
+= Narrowing Down the Source of the Problem =
+
+First, as with all debugging scenarios, try to reduce the application workload that shows the problem to the smallest and shortest scenario that you can, to make it easier to analyze upon re-execution.
+
+If you have a reproducible problem where an application does not work properly under Dr. Memory, try running it with each of these sets of runtime options to determine which component of Dr. Memory is responsible.  Try these in order, and as soon as your application works, you can then report that it works with one set of options but not with another, which will make it easier for a developer to further diagnose the issue:
+
+{{{
+-no_count_leaks
+}}}
+{{{
+-light
+}}}
+{{{
+-leaks_only
+}}}
+{{{
+-leaks_only -no_count_leaks
+}}}
+{{{
+-leaks_only -no_count_leaks -no_track_allocs
+}}}
+If the problem persists with all of the above options to Dr. Memory, try running under plain DynamoRIO.  This requires downloaded [http://code.google.com/p/dynamorio/downloads/list/ the latest DynamoRIO]. 
+{{{
+dynamorio/bin32/drrun <application and args>
+}}}
+
 = Windows =
 To attach to a Dr. Memory process with the debugger, it's usually easiest to use the DynamoRIO -msgbox_mask flag which pops up a message box and pauses the app:
 {{{
