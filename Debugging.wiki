@@ -11,7 +11,11 @@ Use the Dr. Memory debug build by passing this flag to the front-end:
 -debug
 }}}
 
-Look in the log file, which is in the same process as the results.txt file but is named global.<pid>.log, for warnings and other messages.  You can increase verbosity via the -verbose flag, but only use higher levels for short-running applications.
+Look in the log file, which is in the same process as the results.txt file but is named
+{{{
+global.<pid>.log
+}}}
+for warnings and other messages.  You can increase verbosity via the -verbose flag, but only use higher levels for short-running applications.
 
 = Narrowing Down the Source of the Problem =
 
