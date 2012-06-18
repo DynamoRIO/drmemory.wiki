@@ -268,6 +268,44 @@ dependence checking on this type of modification.  As an example:
   make clean
 }}}
 
+== Using MSBuild For Better Error Messages And Faster Builds ==
+
+By default, CMake will use devenv when building for Visual Studio generators.
+An exception is CMake 2.8.4, which uses MSBuild by default, but does not build
+in parallel without passing the "/m" flag to MSBuild:
+
+{{{
+cmake --build . --target Release -- /m
+}}}
+
+MSBuild summarizes all build warnings and errors at the end of the run, unlike
+devenv.  It is also a little faster than devenv (when parallel building is
+enabled).  There are some general outstanding issues with MSBuild, but it seems
+to work well for Dr. Memory with Visual Studio 2010.  To request MSBuild set the
+CMAKE_MAKE_PROGRAM variable at configuration time.  In a Visual Studio Command
+Prompt, MSBuild is on the PATH, so the absolute path is not needed:
+
+{{{
+cmake -G"Visual Studio 10" -DCMAKE_MAKE_PROGRAM:FILEPATH=MSBuild ../src
+}}}
+
+Don't forget to pass the "/m" flag (after "--") as shown above when building.
+
+To request verbose build information, use the "/v:diag" flag:
+
+{{{
+cmake --build . --target Release -- /m /v:diag
+}}}
+
+Here is a sample bash function to make building easier within Cygwin:
+
+{{{
+function build {
+    config=`grep ^CMAKE_CONFIGURATION_TYPES:S CMakeCache.txt | sed 's/^.*=//'`
+    /usr/bin/time cmake --build . --config $config -- /m
+}
+}}}
+
 == Using Unix Makefiles On Windows For Parallel Builds ==
 
 See the [http://code.google.com/p/dynamorio/wiki/HowToBuild parallel build
