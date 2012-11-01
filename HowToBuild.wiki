@@ -20,16 +20,17 @@ separately, using the DynamoRIO_DIR CMake variable.
 
 = Windows Setup =
 
-You'll need to install both a compiler and device driver kit, as well as
-CMake and a few other tools, in order to build Dr. Memory on Windows.
-Since Dr. Memory also builds DynamoRIO, you can follow the
+You'll need to install a compiler, the Debugging Tools for Windows, CMake,
+and a few other tools in order to build Dr. Memory
+on Windows.  Since Dr. Memory also builds DynamoRIO, you can follow the
 [http://code.google.com/p/dynamorio/wiki/HowToBuild setup instructions for
 DynamoRIO].  We summarize what is needed here for the specific DynamoRIO
 build built by Dr. Memory.
 
 == Compiler ==
 
-For the compiler, install either Visual Studio 2008, Visual Studio 2005, or
+For the compiler, install either Visual Studio 2010, Visual Studio 2008,
+Visual Studio 2005, or
 the Vista SDK (6.1.6000).  We have never tested building from within the
 Visual Studio IDE, but it should work (CMake can generate Visual Studio
 project files as well as Makefiles).  If you try it, please update these
@@ -37,18 +38,28 @@ instructions.  From the command line, set up the path and environment
 variables for Visual Studio as normal: run the `vcvars` batch file, either manually in a cmd shell or by running the Visual Studio Command Prompt which has a Start Menu entry under Visual Studio Tools,
 or translate the vcvars environment variables into cygwin bash.
 
-== Device Driver Kit ==
+== Debugging Tools for Windows ==
 
-Install either the Windows 2003 DDK (3790.1830) or the Windows Vista WDK
-(6000).  If you install into a non-default location (i.e., other than
-`$SYSTEMDRIVE/WINDDK/3790.1830` or `$SYSTEMDRIVE/WINDDK/6000`) then you
-must point the DDKROOT environment variable at the base of the DDK/WDK:
+Dr. Memory needs redistributable copies of dbghelp.dll and symsrv.dll.
+These are available in a Visual Studio or SDK installation that has the
+Remote Debugger installed, in the Windows 8 SDK, and in the WDK or DDK.
+Visual Studio Express seems to have the right files but has not been tested
+for all versions.
+
+If you choose to use the WDK or DDK, we have tested the Windows
+Driver Kit version 7.1.0 (7600.16385.1), the Windows Vista WDK (6000), and
+the Windows 2003 DDK (3790.1830).  If you install into a non-default
+location (i.e., other than `$SYSTEMDRIVE/WINDDK/3790.1830` or
+`$SYSTEMDRIVE/WINDDK/6000`) then you must point the DDKROOT environment
+variable at the base of the DDK/WDK:
 
 {{{
 export DDKROOT=`cygpath -dm ~/WINDDK/6000/`
 }}}
 
-Alternatively, you can set the NTDLL_LIBPATH CMake variable.
+Alternatively, you can point at a redistributable copy of dbghelp.dll of at
+least version 6.3 with the CMake variable DBGHELP_DLL and at a version of
+symsrv.dll with the CMake variable SYMSRV_DLL.
 
 == CMake ==
 
@@ -124,7 +135,8 @@ packages).
 = Building with CMake =
 
 If you have all the required tools installed in standard locations, CMake
-will find them automatically.  Only the Flex SDK and the DDK are likely to
+will find them automatically.  Only the Flex SDK and the DDK (which is only
+needed with non-full installations of Visual Studio) are likely to
 not be found as they do not normally live in system install directories.
 If you set the FLEXROOT and DDKROOT environment variables as specified
 above, then CMake should find all your tools without any custom CMake
