@@ -7,7 +7,7 @@ While the Dr. Memory repository is subversion, we recommend using git locally vi
 Check out with a command like this:
 
 {{{
-git svn clone --username derek.bruening https://drmemory.googlecode.com/svn --stdlayout src
+git svn clone --username <username> https://drmemory.googlecode.com/svn --stdlayout src
 }}}
 
 = DynamoRIO =
@@ -15,7 +15,7 @@ git svn clone --username derek.bruening https://drmemory.googlecode.com/svn --st
 We recommend also using git-svn for DynamoRIO:
 
 {{{
-git svn clone --username derek.bruening https://dynamorio.googlecode.com/svn --stdlayout src
+git svn clone --username <username> https://dynamorio.googlecode.com/svn --stdlayout src
 }}}
 
 And then linking the two together by adding a symbolic link inside the Dr. Memory checkout that points at the DynamoRIO checkout.  On Windows, use a junction (CMake is not able to follow a directory symbolic link).
