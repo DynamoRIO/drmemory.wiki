@@ -285,8 +285,7 @@ dependence checking on this type of modification.  As an example:
 Ninja is a new build system that provides a much better build experience
 from the command line.  We highly recommend using it on Windows.  Follow
 the
-[http://code.google.com/p/dynamorio/wiki/HowToBuild#Using_Ninja_For_Better_Error_Messages,_Faster_Builds,_and_Proper
-DynamoRIO instructions for using Ninja].
+[http://code.google.com/p/dynamorio/wiki/HowToBuild#Using_Ninja_For_Better_Error_Messages,_Faster_Builds,_and_Proper DynamoRIO instructions for using Ninja].
 
 == Using MSBuild For Better Error Messages And Faster Builds ==
 
