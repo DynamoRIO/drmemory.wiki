@@ -95,6 +95,7 @@ To build a Windows installation packagage (with an installer, instead of
 just a zip file for local installs), you will need to have
 [http://nsis.sourceforge.net NSIS] installed.  If NSIS is not found, there
 will not be an error, but only the zip package on Windows will be built.
+Your NSIS install must be patched with the [http://nsis.sourceforge.net/Special_Builds "Large Strings" build] in order to support long PATHs.  A configure-time check ensures this is in place.  See [http://code.google.com/p/drmemory/issues/detail?id=1029 Issue 1029] for more information.
 
 In order to build DynamoRIO you must have a version of perl.  It can be
 either a Cygwin perl or a native Windows perl.
@@ -340,7 +341,7 @@ instructions for DynamoRIO].
 Use the package.cmake CTest script to build a release package.  On Linux,
 this is a tarball; on Windows, both a zip file and an installation
 executable are built.  The Windows installer is only built, however, if
-[http://nsis.sourceforge.net NSIS] is installed on your machine.
+[http://nsis.sourceforge.net NSIS] is installed on your machine.  See the instructions under Other Tools for how to appropriately patch NSIS.
 
 Launch package.cmake using `ctest -S`.  Here is an example of building a
 Dr. Memory package from the current sources:
