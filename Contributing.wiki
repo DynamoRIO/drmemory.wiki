@@ -3,6 +3,6 @@
 = Contributing to Dr. Memory =
 
 We welcome contributions to Dr. Memory.  Contributors must first sign a
-[http://code.google.com/legal/individual-cla-v1.0.html Contributor License
+[https://developers.google.com/open-source/cla/individual Contributor License
 Agreement].  Send email to drmemory-users at googlegroups dot com
 expressing interest in contributing to the sources.
