@@ -1,7 +1,7 @@
 #summary Project Suggestions for Dr. Memory Contributors
-<wiki:toc max_depth="2" />
-
 = Project Suggestions for Contributors =
+
+<wiki:toc max_depth="2" />
 
 == Dr. Memory debugger integration ==
 
@@ -16,7 +16,7 @@ See also:
  * [http://code.google.com/p/drmemory/issues/detail?id=600 issue 600]
  * [http://code.google.com/p/dynamorio/issues/detail?id=532 issue 532]
  * [http://code.google.com/p/dynamorio/issues/detail?id=559 issue 559]
- * Advanced debugging tools project below
+ * [Projects#Advanced_debugging_tools Advanced debugging tools]
 
 Similar work could be done for gdb or any other debugger.
 
@@ -276,4 +276,4 @@ stack, or data dependence analysis.
 
 == Other, smaller features ==
 
-Search the issue tracker for the "GoodContrib" label.
+Search the issue tracker for the "!GoodContrib" label.
