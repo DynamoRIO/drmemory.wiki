@@ -1,0 +1,279 @@
+#summary Project Suggestions for Dr. Memory Contributors
+<wiki:toc max_depth="2" />
+
+= Project Suggestions for Contributors =
+
+== Dr. Memory debugger integration ==
+
+Dr. Memory can currently be used as an External Tool in the Visual Studio
+IDE, but it requires manual setup.  We'd like to automate that, and go
+beyond that to create a Visual Studio plugin that breaks on an error and
+presents the application context at the error site.
+
+See also:
+ * [http://code.google.com/p/drmemory/issues/detail?id=800 issue 800]
+ * [http://code.google.com/p/drmemory/issues/detail?id=1009 issue 1009]
+ * [http://code.google.com/p/drmemory/issues/detail?id=600 issue 600]
+ * [http://code.google.com/p/dynamorio/issues/detail?id=532 issue 532]
+ * [http://code.google.com/p/dynamorio/issues/detail?id=559 issue 559]
+ * Advanced debugging tools project below
+
+Similar work could be done for gdb or any other debugger.
+
+== Standalone GUI for running Dr. Memory ==
+
+Build a graphical interface for launching Dr. Memory (or any
+DynamoRIO-based tool) and viewing the results.  For supporting general
+tools (such as code coverage, e.g.), design a client API for displaying the
+results in the GUI.
+
+See also:
+ * [http://code.google.com/p/drmemory/issues/detail?id=1128 issue 1128]
+ * [http://code.google.com/p/drmemory/issues/detail?id=1150 issue 1150]
+
+== Dr. Heapstat ==
+
+Today we have a prototype of a heap usage and "heap staleness" tool.  There
+is much work to be done in flushing it out.
+
+"Staleness": a memory profiling tool that leverages dynamic instrumentation
+to gather "staleness information" about the lifetime and access history
+of heap objects, guiding memory usage improvements.
+
+Visualizing the resulting data is a big part of making a tool like this
+successful.
+
+Another facet of this project could be to bridge domains in dual-language
+applications.  For example, bridge the Javascript and C++ domains, or
+the Java and C++ domains.
+
+== Partial native execution for hybrid tools ==
+
+Dr. Memory's light mode does not need to execute the entire process,
+meaning it can be applied to only part of the execution.  Dr. Memory can
+also be used as the dynamic portion of a hybrid tool that uses
+compiler-inserted instrumentation where possible.  Performance can be
+improved for these situations by natively executing the portion of the
+application not being monitored by Dr. Memory
+
+See also:
+ * [http://code.google.com/p/dynamorio/issues/detail?id=978 issue 978]
+
+== Port Dr. Memory to MacOS ==
+
+Add support for MacOS to both the DynamoRIO platform and the Dr. Memory
+tool built on top of it.  As DynamoRIO is a low-level system that operates
+at the system call layer this involves solving challenging problems unique
+to MacOS.
+
+See also:
+ * [http://code.google.com/p/dynamorio/issues/detail?id=58 issue 58]
+
+== Port Dr. Memory to ARM ==
+
+Port DynamoRIO and Dr. Memory to the ARM architecture.
+
+== Provide further information on the origins of uninitialized read bugs ==
+
+Dr. Memory must wait for a "meaningful" read before reporting an
+uninitialized read error in order to avoid false positives.  But this can
+make it harder to track backward to the source of the bug.  We would like
+to optionally track extra information on the origins of these bugs.
+
+See also:
+ * [http://code.google.com/p/drmemory/issues/detail?id=170 issue 170]
+
+== Extend Dr. Memory's Windows system call database ==
+
+Analyze Windows system calls in order to remove false positives from
+Dr. Memory's error reports.
+
+See also:
+ * [http://code.google.com/p/drmemory/issues/detail?id=98 issue 98]
+ * [http://code.google.com/p/drmemory/issues/detail?id=424 issue 424]
+ * [http://code.google.com/p/drmemory/issues/detail?id=437 issue 437]
+ * [http://code.google.com/p/drmemory/issues/detail?id=1093 issue 1093]
+ * [http://code.google.com/p/drmemory/issues/detail?id=1094 issue 1094]
+ * [http://code.google.com/p/drmemory/issues/detail?id=1095 issue 1095]
+
+== Extend Dr. Memory's Linux system call database ==
+
+Add Linux system call information in order to remove false positives from
+Dr. Memory's error reports.
+
+See also:
+ * [http://code.google.com/p/drmemory/issues/detail?id=92 issue 92]
+ * [http://code.google.com/p/drmemory/issues/detail?id=1019 issue 1019]
+ * [http://code.google.com/p/drmemory/issues/detail?id=1106 issue 1106]
+
+== Add post-processing and multi-run-aggregation features to Dr. Memory ==
+
+We would like to be able to re-symbolize, re-suppress, or combine results
+from prior runs under Dr. Memory.
+
+See also:
+ * [http://code.google.com/p/drmemory/issues/detail?id=446 issue 446]
+ * [http://code.google.com/p/drmemory/issues/detail?id=614 issue 614]
+
+== Attach/detach on Linux or Windows ==
+
+Some modes of Dr. Memory do not need to observe the entire program
+execution.  Attaching after program startup can improve performance for
+repeated start/stop testing of large applications.
+
+See also:
+ * [http://code.google.com/p/dynamorio/issues/detail?id=37 issue 37]
+ * [http://code.google.com/p/dynamorio/issues/detail?id=38 issue 38]
+ * [http://code.google.com/p/dynamorio/issues/detail?id=95 issue 95]
+ * [http://code.google.com/p/dynamorio/issues/detail?id=95 issue 725]
+
+== First-instruction injection ==
+
+Currently, DynamoRIO does not take over until some system library
+initialization is complete.  This feature covers taking over at the very
+first instruction, on both Linux and Windows.  This would simplify many
+aspects of Dr. Memory.
+
+See also:
+ * http://code.google.com/p/dynamorio/issues/detail?id=234 issue 234]
+
+== Cross-architecture process following ==
+
+Currently, Dr. Memory is unable to monitor a child process of a different
+bitwidth (32 vs 64) from the parent process.
+
+See also:
+ * [http://code.google.com/p/dynamorio/issues/detail?id=49 issue 49]
+
+== Annotation infrastructure ==
+
+Annotations in the application would provide many benefits to Dr. Memory.
+
+See also:
+ * [http://code.google.com/p/drmemory/issues/detail?id=283 issue 283]
+ * [http://code.google.com/p/drmemory/issues/detail?id=41 issue 41]
+ * [http://code.google.com/p/drmemory/issues/detail?id=572 issue 572]
+ * [http://code.google.com/p/drmemory/issues/detail?id=573 issue 573]
+
+== Persistent cache ==
+
+Persistent code caches can improve startup performance for Dr. Memory when
+repeatedly running large applications.  Some work has been done in this
+area but it is not complete.
+
+See also:
+ * [http://code.google.com/p/drmemory/issues/detail?id=769 issue 769]
+ * [http://code.google.com/p/drmemory/issues/detail?id=867 issue 867]
+ * [http://code.google.com/p/dynamorio/issues/detail?id=40 issue 40]
+
+== System call tracing tool ==
+
+Dr. Strace is our prototype system call tracing tool for Windows.  We're
+missing all of the non-pointer arguments for all graphical system calls and
+many recent system calls, however, and the tool is in rudimentary state: it
+does not display field details of most complex parameter types.
+
+== Build better performance analysis tools for analyzing Dr. Memory itself ==
+
+We need better tools to analyze performance of Dr. Memory and other
+DynamoRIO-based tools.
+
+See also:
+ * [http://code.google.com/p/drmemory/issues/detail?id=140 issue 140]
+ * http://code.google.com/p/dynamorio/wiki/HowToProfile
+
+== Better cache consistency handling ==
+
+Dynamically generated code is a challenge for Dr. Memory and DynamoRIO to
+handle.  We would like to improve our cache consistency handling scheme.
+
+See also:
+ * [http://code.google.com/p/dynamorio/issues/detail?id=114 issue 114]
+
+== Run 32-bit applications in 64-bit mode to improve Dr. Memory performance ==
+
+We would like to experiment with Dr. Memory switching to 64-bit mode when
+running a 32-bit application and using the extra registers as scratch space
+to reduce spills and improve performance.  Dr. Memory could also use the
+extra address space for more efficient memory shadowing.
+
+See also:
+ * [http://code.google.com/p/dynamorio/issues/detail?id=751 issue 751]
+
+== Dynamic register stealing and coordination framework ==
+
+Improve Dr. Memory instrumentation by building a framework for dynamic
+register usage coordination for multi-component dynamic tools.
+
+See also:
+ * [http://code.google.com/p/dynamorio/issues/detail?id=511 issue 511]
+
+== Add a buffer filling API to DynamoRIO ==
+
+The design could be based on the 
+[http://dynamorio.org/pubs/PiPA-pipelined-profiling-cgo08.pdf PiPA academic tool].
+
+See also:
+ * [http://code.google.com/p/dynamorio/issues/detail?id=513 issue 513]
+
+== Advanced debugging tools ==
+
+Extend existing debuggers using dynamic instrumentation to support novel
+capabilities in a performant manner.
+
+First, we'd need transparent debugging within the code cache
+([http://code.google.com/p/dynamorio/issues/detail?id=532 issue 532],
+[http://code.google.com/p/dynamorio/issues/detail?id=559 issue 559]).
+
+Then, we'd want to implement a communication and extension protocol for the
+chosen debugger: gdb's remote stub API, or a Visual Studio plugin (see also
+the Dr. Memory debugger integration project above).
+
+Finally, we could implement debugging features, such as:
+
+  * More efficient and scalable watchpoints
+  * More efficient thread-specific breakpoints
+  * More efficient conditional breakpoints
+  * Reverse execution
+
+== Probe mode ==
+
+Complete the DynamoRIO Probe API for lighter-weight tools that only need to
+insert probes/callouts/hooks at certain points during execution
+
+== Add DynamoRIO IPC support ==
+
+We would like to augment DynamoRIO's IPC API support, as using native API's
+can result in no alertable syscalls or other problems.  We'd like to add
+shared memory, pipes, and semaphores in a Linux + Windows cross-platform
+manner.
+
+See also:
+ * [http://code.google.com/p/dynamorio/issues/detail?id=498 issue 498]
+
+== DynamoRIO performance optimizations ==
+
+Hashtable and indirect branch lookup optimizations that may improve
+DynamoRIO's performance.
+
+See also:
+ * [http://code.google.com/p/dynamorio/issues/detail?id=31 issue 31]
+ * [http://code.google.com/p/dynamorio/issues/detail?id=32 issue 32]
+ * [http://code.google.com/p/dynamorio/issues/detail?id=33 issue 33]
+
+== Create a new tool ==
+
+Create a dynamic tool using the DynamoRIO tool platform to use as a sample.
+Particular tools could include a fuzzer, a profiler (basic block, edge,
+function, parallelized profiling, etc.), some kind of reverse engineering
+tool, etc.
+
+== Create a tool library ==
+
+Create a library for dynamic tools to use.  Particular needs include
+building a control flow graph, building a call graph, maintaining a shadow
+stack, or data dependence analysis.
+
+== Other, smaller features ==
+
+Search the issue tracker for the "GoodContrib" label.
