@@ -5,3 +5,7 @@
 We welcome contributions to Dr. Memory.  Contributors must first sign a
 [https://developers.google.com/open-source/cla/individual Contributor License Agreement].  Send email to drmemory-users at googlegroups dot com
 expressing interest in contributing to the sources.
+
+= Project Ideas =
+
+See [Projects] for a list of suggested projects.
