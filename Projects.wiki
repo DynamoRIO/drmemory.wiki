@@ -1,4 +1,7 @@
 #summary Project Suggestions for Dr. Memory Contributors
+
+<wiki:toc max_depth="2" />
+
 = General Prerequisites for Contributors ==
 
 Dr. Memory and its underlying engine, DynamoRIO, are written in C.  Knowledge of C programming is required for all of the projects listed here.  Some projects that involve external pieces of software, such as a Visual Studio plugin, may additionally require C++ programming.
@@ -8,8 +11,6 @@ Some lower-level projects need knowledge of x86/amd64 assembly code (though main
 Knowledge of operating system fundamentals and experience with runtime systems are helpful for all of the projects here.
 
 = Project Suggestions for Contributors =
-
-<wiki:toc max_depth="2" />
 
 == Dr. Memory debugger integration ==
 
@@ -32,12 +33,11 @@ Similar work could be done for gdb or any other debugger.
 
 == Standalone GUI for running Dr. Memory ==
 
-Build a graphical interface for launching Dr. Memory (or any
-DynamoRIO-based tool) and viewing the results.  For supporting general
-tools (such as code coverage, e.g.), design a client API for displaying the
-results in the GUI.
+Currently, Dr. Memory's main interface is command-line-only.  On Windows we also support drag-and-drop onto our icon, but no arguments can be passed that way.  After a manual setup step, Dr. Memory can also be run from within Visual Studio (see the prior project on improving that).
 
-*Prerequisites*: This project could be written entirely in C++ if desired and is one of the most high-level projects on the list, requiring the least low-level or architecture-specific knowledge.
+This project involves building a graphical interface for launching Dr. Memory (or any DynamoRIO-based tool) and viewing the results.  For supporting general tools (such as code coverage, e.g.), the project could involve designing a client API for displaying arbitrary tool results in the GUI.
+
+*Prerequisites*: This project could be written entirely in C++ if desired and is one of the most high-level projects on the list, requiring the least low-level or architecture-specific knowledge.  It could build on MFC or any desired graphical application framework.
 
 See also:
  * [http://code.google.com/p/drmemory/issues/detail?id=1128 issue 1128]
