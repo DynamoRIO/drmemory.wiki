@@ -1,4 +1,12 @@
 #summary Project Suggestions for Dr. Memory Contributors
+= General Prerequisites for Contributors ==
+
+Dr. Memory and its underlying engine, DynamoRIO, are written in C.  Knowledge of C programming is required for all of the projects listed here.  Some projects that involve external pieces of software, such as a Visual Studio plugin, may additionally require C++ programming.
+
+Some lower-level projects need knowledge of x86/amd64 assembly code (though mainly just knowledge of the architecture, register set, and instruction set: experience writing in a particular assembler is not required), or program analysis and reverse engineering skills.  Each project lists the particular skill set most suited to work on that project.
+
+Knowledge of operating system fundamentals and experience with runtime systems are helpful for all of the projects here.
+
 = Project Suggestions for Contributors =
 
 <wiki:toc max_depth="2" />
@@ -9,6 +17,8 @@ Dr. Memory can currently be used as an External Tool in the Visual Studio
 IDE, but it requires manual setup.  We'd like to automate that, and go
 beyond that to create a Visual Studio plugin that breaks on an error and
 presents the application context at the error site.
+
+*Prerequisites*: The Visual Studio plugin will require C++ programming.  Converting the internal tool state to the presented debugger state will require C programming and x86/amd64 knowledge.
 
 See also:
  * [http://code.google.com/p/drmemory/issues/detail?id=800 issue 800]
@@ -26,6 +36,8 @@ Build a graphical interface for launching Dr. Memory (or any
 DynamoRIO-based tool) and viewing the results.  For supporting general
 tools (such as code coverage, e.g.), design a client API for displaying the
 results in the GUI.
+
+*Prerequisites*: This project could be written entirely in C++ if desired and is one of the most high-level projects on the list, requiring the least low-level or architecture-specific knowledge.
 
 See also:
  * [http://code.google.com/p/drmemory/issues/detail?id=1128 issue 1128]
@@ -47,6 +59,8 @@ Another facet of this project could be to bridge domains in dual-language
 applications.  For example, bridge the Javascript and C++ domains, or
 the Java and C++ domains.
 
+*Prerequisites*: The visualizer could be written in a high-level language, such as Java.  The data-gathering tool needs C programming experience and some x86/amd64 assembly knowledge.
+
 == Partial native execution for hybrid tools ==
 
 Dr. Memory's light mode does not need to execute the entire process,
@@ -55,6 +69,8 @@ also be used as the dynamic portion of a hybrid tool that uses
 compiler-inserted instrumentation where possible.  Performance can be
 improved for these situations by natively executing the portion of the
 application not being monitored by Dr. Memory
+
+*Prerequisites*: C programming and x86/amd64 knowledge.
 
 See also:
  * [http://code.google.com/p/dynamorio/issues/detail?id=978 issue 978]
@@ -66,12 +82,16 @@ tool built on top of it.  As DynamoRIO is a low-level system that operates
 at the system call layer this involves solving challenging problems unique
 to MacOS.
 
+*Prerequisites*: C programming and MacOS or general UNIX operating system-level knowledge.
+
 See also:
  * [http://code.google.com/p/dynamorio/issues/detail?id=58 issue 58]
 
 == Port Dr. Memory to ARM ==
 
 Port DynamoRIO and Dr. Memory to the ARM architecture.
+
+*Prerequisites*: C programming and ARM architectural knowledge or possibly general computer architecture knowledge.
 
 == Provide further information on the origins of uninitialized read bugs ==
 
@@ -80,6 +100,8 @@ uninitialized read error in order to avoid false positives.  But this can
 make it harder to track backward to the source of the bug.  We would like
 to optionally track extra information on the origins of these bugs.
 
+*Prerequisites*: C programming and x86/amd64 assembly knowledge.
+
 See also:
  * [http://code.google.com/p/drmemory/issues/detail?id=170 issue 170]
 
@@ -87,6 +109,8 @@ See also:
 
 Analyze Windows system calls in order to remove false positives from
 Dr. Memory's error reports.
+
+*Prerequisites*: Program analysis and reverse engineering skills; Windows operating system knowledge.
 
 See also:
  * [http://code.google.com/p/drmemory/issues/detail?id=98 issue 98]
@@ -101,6 +125,8 @@ See also:
 Add Linux system call information in order to remove false positives from
 Dr. Memory's error reports.
 
+*Prerequisites*: Linux operating system knowledge.
+
 See also:
  * [http://code.google.com/p/drmemory/issues/detail?id=92 issue 92]
  * [http://code.google.com/p/drmemory/issues/detail?id=1019 issue 1019]
@@ -111,6 +137,8 @@ See also:
 We would like to be able to re-symbolize, re-suppress, or combine results
 from prior runs under Dr. Memory.
 
+*Prerequisites*: C programming.
+
 See also:
  * [http://code.google.com/p/drmemory/issues/detail?id=446 issue 446]
  * [http://code.google.com/p/drmemory/issues/detail?id=614 issue 614]
@@ -120,6 +148,8 @@ See also:
 Some modes of Dr. Memory do not need to observe the entire program
 execution.  Attaching after program startup can improve performance for
 repeated start/stop testing of large applications.
+
+*Prerequisites*: C programming, either Linux or Windows operating system knowledge, and x86/amd64 assembly knowledge.
 
 See also:
  * [http://code.google.com/p/dynamorio/issues/detail?id=37 issue 37]
@@ -134,6 +164,8 @@ initialization is complete.  This feature covers taking over at the very
 first instruction, on both Linux and Windows.  This would simplify many
 aspects of Dr. Memory.
 
+*Prerequisites*: C programming, either Linux or Windows operating system knowledge, and x86/amd64 assembly knowledge.
+
 See also:
  * http://code.google.com/p/dynamorio/issues/detail?id=234 issue 234]
 
@@ -142,12 +174,16 @@ See also:
 Currently, Dr. Memory is unable to monitor a child process of a different
 bitwidth (32 vs 64) from the parent process.
 
+*Prerequisites*: C programming, Windows operating system knowledge, and x86/amd64 assembly knowledge.
+
 See also:
  * [http://code.google.com/p/dynamorio/issues/detail?id=49 issue 49]
 
 == Annotation infrastructure ==
 
 Annotations in the application would provide many benefits to Dr. Memory.
+
+*Prerequisites*: C programming.
 
 See also:
  * [http://code.google.com/p/drmemory/issues/detail?id=283 issue 283]
@@ -161,6 +197,8 @@ Persistent code caches can improve startup performance for Dr. Memory when
 repeatedly running large applications.  Some work has been done in this
 area but it is not complete.
 
+*Prerequisites*: C programming, x86/amd64 knowledge.
+
 See also:
  * [http://code.google.com/p/drmemory/issues/detail?id=769 issue 769]
  * [http://code.google.com/p/drmemory/issues/detail?id=867 issue 867]
@@ -173,10 +211,14 @@ missing all of the non-pointer arguments for all graphical system calls and
 many recent system calls, however, and the tool is in rudimentary state: it
 does not display field details of most complex parameter types.
 
+*Prerequisites*: C programming, Windows operating system knowledge.
+
 == Build better performance analysis tools for analyzing Dr. Memory itself ==
 
 We need better tools to analyze performance of Dr. Memory and other
 DynamoRIO-based tools.
+
+*Prerequisites*: C programming, computer architecture knowledge.
 
 See also:
  * [http://code.google.com/p/drmemory/issues/detail?id=140 issue 140]
@@ -186,6 +228,8 @@ See also:
 
 Dynamically generated code is a challenge for Dr. Memory and DynamoRIO to
 handle.  We would like to improve our cache consistency handling scheme.
+
+*Prerequisites*: C programming, x86/amd64 knowledge.
 
 See also:
  * [http://code.google.com/p/dynamorio/issues/detail?id=114 issue 114]
@@ -197,6 +241,8 @@ running a 32-bit application and using the extra registers as scratch space
 to reduce spills and improve performance.  Dr. Memory could also use the
 extra address space for more efficient memory shadowing.
 
+*Prerequisites*: C programming, x86/amd64 knowledge.
+
 See also:
  * [http://code.google.com/p/dynamorio/issues/detail?id=751 issue 751]
 
@@ -205,6 +251,8 @@ See also:
 Improve Dr. Memory instrumentation by building a framework for dynamic
 register usage coordination for multi-component dynamic tools.
 
+*Prerequisites*: C programming, x86/amd64 knowledge, ideally experience with a compiler framework such as gcc or LLVM.
+
 See also:
  * [http://code.google.com/p/dynamorio/issues/detail?id=511 issue 511]
 
@@ -212,6 +260,8 @@ See also:
 
 The design could be based on the 
 [http://dynamorio.org/pubs/PiPA-pipelined-profiling-cgo08.pdf PiPA academic tool].
+
+*Prerequisites*: C programming, x86/amd64 knowledge.
 
 See also:
  * [http://code.google.com/p/dynamorio/issues/detail?id=513 issue 513]
@@ -231,6 +281,8 @@ the Dr. Memory debugger integration project above).
 
 Finally, we could implement debugging features, such as:
 
+*Prerequisites*: C programming, x86/amd64 knowledge.
+
   * More efficient and scalable watchpoints
   * More efficient thread-specific breakpoints
   * More efficient conditional breakpoints
@@ -241,12 +293,16 @@ Finally, we could implement debugging features, such as:
 Complete the DynamoRIO Probe API for lighter-weight tools that only need to
 insert probes/callouts/hooks at certain points during execution
 
+*Prerequisites*: C programming, x86/amd64 knowledge.
+
 == Add DynamoRIO IPC support ==
 
 We would like to augment DynamoRIO's IPC API support, as using native API's
 can result in no alertable syscalls or other problems.  We'd like to add
 shared memory, pipes, and semaphores in a Linux + Windows cross-platform
 manner.
+
+*Prerequisites*: C programming, either Linux or Windows operating system knowledge, x86/amd64 knowledge.
 
 See also:
  * [http://code.google.com/p/dynamorio/issues/detail?id=498 issue 498]
@@ -255,6 +311,8 @@ See also:
 
 Hashtable and indirect branch lookup optimizations that may improve
 DynamoRIO's performance.
+
+*Prerequisites*: C programming, x86/amd64 knowledge.
 
 See also:
  * [http://code.google.com/p/dynamorio/issues/detail?id=31 issue 31]
@@ -268,11 +326,15 @@ Particular tools could include a fuzzer, a profiler (basic block, edge,
 function, parallelized profiling, etc.), some kind of reverse engineering
 tool, etc.
 
+*Prerequisites*: C or C++ programming, ideally x86/amd64 knowledge.
+
 == Create a tool library ==
 
 Create a library for dynamic tools to use.  Particular needs include
 building a control flow graph, building a call graph, maintaining a shadow
 stack, or data dependence analysis.
+
+*Prerequisites*: C or C++ programming.
 
 == Other, smaller features ==
 
