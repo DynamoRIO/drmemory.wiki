@@ -11,21 +11,13 @@ The Dr. Memory code base contains two tools:
 Which tool to build is determined by whether the TOOL_DR_HEAPSTAT CMake
 variable is enabled.
 
-Both tools use the [http://dynamorio.org DynamoRIO dynamic instrumentation
-tool platform].  The sources for the version of DynamoRIO needed is
-included as an svn external in trunk/dynamorio.  By default, a Dr. Memory
-build also builds DynamoRIO from these embedded sources.  You can also
-point at a separate DynamoRIO build if you have built it or downloaded it
-separately, using the DynamoRIO_DIR CMake variable.
+Both tools use the [http://dynamorio.org DynamoRIO dynamic instrumentation tool platform].  The sources for the version of DynamoRIO needed is included as an svn external in trunk/dynamorio.  By default, a Dr. Memory build also builds DynamoRIO from these embedded sources.  You can also point at a separate DynamoRIO build if you have built it or downloaded it separately, using the DynamoRIO_DIR CMake variable.
 
 = Windows Setup =
 
-You'll need to install a compiler, the Debugging Tools for Windows, CMake,
-and a few other tools in order to build Dr. Memory
+You'll need to install a compiler, the Debugging Tools for Windows, CMake, and a few other tools in order to build Dr. Memory
 on Windows.  Since Dr. Memory also builds DynamoRIO, you can follow the
-[http://code.google.com/p/dynamorio/wiki/HowToBuild setup instructions for
-DynamoRIO].  We summarize what is needed here for the specific DynamoRIO
-build built by Dr. Memory.
+[http://code.google.com/p/dynamorio/wiki/HowToBuild setup instructions for DynamoRIO].  We summarize what is needed here for the specific DynamoRIO build built by Dr. Memory.
 
 == Compiler ==
 
@@ -331,8 +323,7 @@ function build {
 
 == Using Unix Makefiles On Windows For Parallel Builds ==
 
-See the [http://code.google.com/p/dynamorio/wiki/HowToBuild parallel build
-instructions for DynamoRIO].
+See the [http://code.google.com/p/dynamorio/wiki/HowToBuild parallel build instructions for DynamoRIO].
 
 ----------------
 
