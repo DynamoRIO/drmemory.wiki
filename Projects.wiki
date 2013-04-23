@@ -235,12 +235,12 @@ See also:
 == Better cache consistency handling ==
 
 Dynamically generated code is a challenge for Dr. Memory and DynamoRIO to
-handle.  We would like to improve our cache consistency handling scheme.
+handle.  We would like to improve our cache consistency handling by using a dual page map scheme that arranges for writable code to be backed by a file that is mapped twice, one read-only and one writable.
 
 *Prerequisites*: C programming, x86/amd64 knowledge.
 
 See also:
- * [http://code.google.com/p/dynamorio/issues/detail?id=114 issue 114]
+ * [http://code.google.com/p/dynamorio/issues/detail?id=1114 issue 1114]
 
 == Run 32-bit applications in 64-bit mode to improve Dr. Memory performance ==
 
