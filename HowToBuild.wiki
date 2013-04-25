@@ -65,11 +65,12 @@ Install CMake and put its bin directory on the path for your shell.
 
 == Other Tools ==
 
-To build Dr. Heapstat, the Flex SDK and Java are required.  We have tested
-versions 3.3, 3.4, and 4.1 of the Flex SDK.  It can be obtained from
-http://www.adobe.com/go/flex4_sdk.  Set the CMake variable FLEX_SDK to
-point at the base of the directory where you unzipped the SDK files, or set
-the FLEXROOT environment variable to point there:
+To build the Dr. Heapstat data visualizer, the Flex SDK and Java are
+required.  We have tested versions 3.3, 3.4, and 4.1 of the Flex SDK.  It
+can be obtained from http://www.adobe.com/go/flex4_sdk.  Set the CMake
+variable BUILD_VISUALIZER to ON, and then set the CMake variable FLEX_SDK
+to point at the base of the directory where you unzipped the SDK files, or
+set the FLEXROOT environment variable to point there:
 
 {{{
 export FLEXROOT=/home/bruening/work/flex_sdk_4.1
@@ -77,7 +78,14 @@ export FLEXROOT=/home/bruening/work/flex_sdk_4.1
 
 For Java, if the java interpreter is not found by CMake, set the JAVA CMake
 variable.  On Windows all that's needed is the Java runtime environment
-(e.g., from http://java.com/en/download/index.jsp).
+(e.g., from http://www.oracle.com/technetwork/java/javase/downloads/index.html).
+
+You can build the Dr. Heapstat data gathering tool without either Flex or
+Java.  By default, that's what is built: only if the BUILD_VISUALIZER CMake
+variable is enabled is the visualizer built.  Be aware that the visualizer
+is a prototype built several years ago and it may not work out of the box
+on modern browsers, in particular on Windows.  We are looking for
+contributors to build a new visualizer.
 
 In order to build the documentation, you will additionally need doxygen,
 which can be either a Cygwin package or native Windows.  Currently the
