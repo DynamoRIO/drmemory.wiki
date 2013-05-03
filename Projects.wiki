@@ -128,6 +128,12 @@ See also:
  * [http://code.google.com/p/drmemory/issues/detail?id=1094 issue 1094]
  * [http://code.google.com/p/drmemory/issues/detail?id=1095 issue 1095]
 
+== Analyze and eliminate Windows leak false positives ==
+
+On Windows, Dr. Memory reports a number of leaks involving system libraries.  We're not sure of the cause of these leaks being reported and which ones are true leaks versus false positives due to non-standard pointer treatment in the library code.
+
+*Prerequisites*: Program analysis and reverse engineering skills; Windows operating system knowledge.
+
 == Extend Dr. Memory's Linux system call database ==
 
 Add Linux system call information in order to remove false positives from
@@ -229,7 +235,7 @@ DynamoRIO-based tools.
 *Prerequisites*: C programming, computer architecture knowledge.
 
 See also:
- * [http://code.google.com/p/drmemory/issues/detail?id=140 issue 140]
+ * [http://code.google.com/p/dynamorio/issues/detail?id=140 issue 140]
  * http://code.google.com/p/dynamorio/wiki/HowToProfile
 
 == Better cache consistency handling ==
