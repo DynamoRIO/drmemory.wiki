@@ -124,7 +124,7 @@ In order to build the documentation, you will additionally need:
 
   * doxygen
 
-We have tested the following versions of gcc: 4.4.3, 4.3.0, 4.1.2, and 3.4.3.
+We have tested the following versions of gcc: 4.7.2, 4.4.3, 4.3.0, 4.1.2, and 3.4.3.
 
 If your machine does not have support for running 32-bit applications and
 its version of binutils is older than 2.18.50 then you'll need to set the
