@@ -250,10 +250,23 @@ See also:
 
 == Run 32-bit applications in 64-bit mode to improve Dr. Memory performance ==
 
-We would like to experiment with Dr. Memory switching to 64-bit mode when
-running a 32-bit application and using the extra registers as scratch space
-to reduce spills and improve performance.  Dr. Memory could also use the
-extra address space for more efficient memory shadowing.
+Overview: We would like to experiment with Dr. Memory switching to 64-bit mode when running a 32-bit application on a 64-bit kernel.  We could use the extra registers as scratch space to reduce spills and improve performance.  Dr. Memory could also use the extra address space for more efficient memory shadowing.
+
+Current status: Currently, DynamoRIO has basic support for running mixed-mode (i.e., mixing 32-bit and 64-bit code), though some corner cases are not covered.  This is a special case of mixed-mode, though, where the application has rigid boundaries of its code transitions, which eliminates many corner cases.
+
+The next step is to scale it up and shift to Dr. Memory.  We need to handle callbacks and other transitions through the WOW64 layer, and ensure we preserve r12-r15, which are assumed to be untouched on every re-entry to WOW64 from 32-bit.
+
+We would start with Dr. Memory’s pattern mode, as that does support 64-bit applications today.
+
+ * Goal: improve performance of Dr. Memory on 32-bit applications.
+ * Platforms: Windows.  (32-bit is not very relevant on Linux.)
+ * Milestones:
+   # 32-to-64 DynamoRIO running Windows Hello,World
+   # 32-to-64 DynamoRIO running calc.exe
+   # Finalize 32-to-64 client API: resolve issues such as whether clients must handle 32-bit instrlists or can assume all-64 (forcing us to translate things like BCD).
+   # 32-to-64 Dr. Memory pattern mode running calc.exe
+   # 32-to-64 Dr. Memory pattern mode running Chromium browser_tests
+   # 32-to-64 Dr. Memory shadow full mode running Chromium browser_tests
 
 *Prerequisites*: C programming, x86/amd64 knowledge.
 
