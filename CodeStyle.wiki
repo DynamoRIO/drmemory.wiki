@@ -1,4 +1,4 @@
-#summary One-sentence summary of this page.
+#summary Coding conventions for Dr. Memory
 #labels Phase-Implementation
 
 = Coding Style Conventions =
