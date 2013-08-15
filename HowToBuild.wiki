@@ -337,6 +337,10 @@ function build {
 
 See the [http://code.google.com/p/dynamorio/wiki/HowToBuild parallel build instructions for DynamoRIO].
 
+== Building the Qt Dr. Heapstat visualizer ==
+
+See the [http://code.google.com/p/dynamorio/wiki/HowToBuild Qt DrGUI extension build instructions].
+
 ----------------
 
 = Building a Release Package =
