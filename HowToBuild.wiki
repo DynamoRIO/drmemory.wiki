@@ -339,7 +339,7 @@ See the [http://code.google.com/p/dynamorio/wiki/HowToBuild parallel build instr
 
 == Building the Qt Dr. Heapstat visualizer ==
 
-See the [http://code.google.com/p/dynamorio/wiki/HowToBuild Qt DrGUI extension build instructions].
+See the [http://code.google.com/p/dynamorio/wiki/HowToBuild Qt DrGUI extension build instructions for DynamoRIO].
 
 ----------------
 
