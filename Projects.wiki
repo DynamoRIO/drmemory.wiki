@@ -298,20 +298,22 @@ See also:
 Extend existing debuggers using dynamic instrumentation to support novel
 capabilities in a performant manner.
 
-First, we'd need transparent debugging within the code cache
-([http://code.google.com/p/dynamorio/issues/detail?id=532 issue 532],
-[http://code.google.com/p/dynamorio/issues/detail?id=559 issue 559]).
-
-Then, we'd want to implement a communication and extension protocol for the
+First, we'd want to implement a communication and extension protocol for the
 chosen debugger: gdb's remote stub API, or a Visual Studio plugin (see also
 [Projects#Dr._Memory_debugger_integration the Dr. Memory debugger integration project] above).
 
-Finally, we could implement debugging features, such as:
+Next, we'd need transparent debugging within the code cache
+([http://code.google.com/p/dynamorio/issues/detail?id=532 issue 532],
+[http://code.google.com/p/dynamorio/issues/detail?id=559 issue 559]).
+
+Finally, we could implement debugging features to extend the debugger, such as:
 
   * More efficient and scalable watchpoints
   * More efficient thread-specific breakpoints
   * More efficient conditional breakpoints
   * Reverse execution
+  * Dynamic slicing
+  * Apply an existing dynamic instrumentation tool (such as an instruction or memory tracer, a memory checker like Dr. Memory, or any other tool) from the debugger
 
 *Prerequisites*: C programming, x86/amd64 knowledge.
 
