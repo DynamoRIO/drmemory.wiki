@@ -304,16 +304,20 @@ First, we'd need transparent debugging within the code cache
 
 Then, we'd want to implement a communication and extension protocol for the
 chosen debugger: gdb's remote stub API, or a Visual Studio plugin (see also
-the Dr. Memory debugger integration project above).
+[Projects#Dr._Memory_debugger_integration the Dr. Memory debugger integration project] above).
 
 Finally, we could implement debugging features, such as:
-
-*Prerequisites*: C programming, x86/amd64 knowledge.
 
   * More efficient and scalable watchpoints
   * More efficient thread-specific breakpoints
   * More efficient conditional breakpoints
   * Reverse execution
+
+*Prerequisites*: C programming, x86/amd64 knowledge.
+
+See also:
+
+ * [Projects#Dr._Memory_debugger_integration Dr. Memory debugger integration]
 
 == Probe mode ==
 
