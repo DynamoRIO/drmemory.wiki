@@ -295,31 +295,30 @@ See also:
 
 == Advanced debugging tools ==
 
-Extend existing debuggers using dynamic instrumentation to support novel
-capabilities in a performant manner.
+This project involves extending existing debuggers with dynamic instrumentation to support novel capabilities in a performant manner.
 
-First, we'd want to implement a communication and extension protocol for the
-chosen debugger: gdb's remote stub API, or a Visual Studio plugin (see also
+First, we would implement a communication and extension protocol for the chosen debugger: gdb's remote stub API, or a Visual Studio plugin (see also
 [Projects#Dr._Memory_debugger_integration the Dr. Memory debugger integration project] above).
 
-Next, we'd need transparent debugging within the code cache
-([http://code.google.com/p/dynamorio/issues/detail?id=532 issue 532],
+Second, we would implement state translation to present the application state rather than the software code cache state used by DynamoRIO to implement dynamic instrumentation.  (See also [http://code.google.com/p/dynamorio/issues/detail?id=532 issue 532] and
 [http://code.google.com/p/dynamorio/issues/detail?id=559 issue 559]).
 
-Finally, we could implement debugging features to extend the debugger, such as:
+Finally, once we have a baseline debugger integration to build off of, a wide variety of debugger improvements can be implemented using the power of dynamic instrumentation:
 
-  * More efficient and scalable watchpoints
-  * More efficient thread-specific breakpoints
-  * More efficient conditional breakpoints
+  * Thread-specific breakpoints (or watchpoints).  On google3 apps with a ton of threads, a thread-specific breakpoint in a traditional debugger is inefficient.  With dynamic instrumentation we can create a thread-private software code cache for a target thread and implement a breakpoint with zero overhead on the other threads.
+  * More powerful and scalable watchpoints.  Using dynamic instrumentation and shadow memory we can support literally millions of watchpoints, while a traditional debugger is limited to the hardware registers, beyond which it typically goes into single-step mode.
+  * Apply arbitrary customized tools to selected code sequences while debugging.  For example, an uninitialized read detector, or a memory overflow detector, could be invoked while debugging from the debugger and applied to a sequence of code.  A memory trace could be gathered, an instruction trace, etc., all while debugging.
+  * Faster conditional breakpoints.  A traditional debugger interrupts the program every time to check whether a breakpoint's condition has been met.  Dynamic instrumentation can inline the condition and only break out when it is met.
   * Reverse execution
   * Dynamic slicing
-  * Apply an existing dynamic instrumentation tool (such as an instruction or memory tracer, a memory checker like Dr. Memory, or any other tool) from the debugger
 
 *Prerequisites*: C programming, x86/amd64 knowledge.
 
 See also:
 
  * [Projects#Dr._Memory_debugger_integration Dr. Memory debugger integration]
+ * Academic paper: [http://dynamorio.org/pubs/zhao-million-watchpoints-CC08.pdf "How to do a million watchpoints: Eﬃcient Debugging using Dynamic Instrumentation"]
+ * Academic paper: [http://dl.acm.org/citation.cfm?id=2259032 "PinADX: an interface for customizable debugging with dynamic instrumentation"]
 
 == Probe mode ==
 
