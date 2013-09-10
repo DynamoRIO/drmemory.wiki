@@ -22,10 +22,14 @@ Knowledge of operating system fundamentals and experience with runtime systems a
 
 == Dr. Memory debugger integration ==
 
-Dr. Memory can currently be used as an External Tool in the Visual Studio
-IDE, but it requires manual setup.  We'd like to automate that, and go
-beyond that to create a Visual Studio plugin that breaks on an error and
-presents the application context at the error site.
+The first step of this project would involve Visual Studio IDE integration.  Dr. Memory can currently be used as an External Tool in the Visual Studio
+IDE, but it requires manual setup.  We'd like to automate that and have Dr. Memory auto-registered as an External Tool during installation.
+
+The next step of this project will integrate with the Visual Studio debugger.  While Dr. Memory preserves transparency of as much as the application as possible, including the application stack, when examined in a debugger the program counter points into the software code cache used to implement Dr. Memory's instrumentation and not into the original application code.  This can be confusing to a user.
+
+This part of the project involves first connecting Dr. Memory to the debugger by creating a Visual Studio plugin.  The next step involves translating the program counter from the code cache to the corresponding application address whenever it is presented to the user.  In addition, at certain points during the execution, the full register state must be translated.
+
+The final step involves enabling a Dr. Memory-reported error to break into the debugger and allow the user to examine the application state at the point of the error.
 
 *Prerequisites*: The Visual Studio plugin will require C++ programming.  Converting the internal tool state to the presented debugger state will require C programming and x86/amd64 knowledge.
 
