@@ -64,12 +64,12 @@ Increment the build number for each RC.
 
 Minimal tests on each platform include:
 
- - Installing from the NSIS installer
- - Verifying that all of the Start Menu links work properly
- - Dragging calc.exe onto the Dr. Memory desktop icon
- - Installing from the zip file
- - Running something like tests/free.exe from the cygwin and cmd command line
- - Installing as a Visual Studio External Tool and running on a sample project with bugs
+ * Installing from the NSIS installer
+ * Verifying that all of the Start Menu links work properly
+ * Dragging calc.exe onto the Dr. Memory desktop icon
+ * Installing from the zip file
+ * Running something like tests/free.exe from the cygwin and cmd command line
+ * Installing as a Visual Studio External Tool and running on a sample project with bugs
 
 = Upload Packages =
 
@@ -97,5 +97,5 @@ svn copy -r 1538 https://drmemory.googlecode.com/svn/trunk https://drmemory.goog
 
 = Update Documentation =
 
-Update the online docs, though only I have access to dynamorio.org
+Update the online docs, though only I have access to drmemory.org
 currently.
