@@ -69,7 +69,7 @@ Minimal tests on each platform include:
  * Dragging calc.exe onto the Dr. Memory desktop icon
  * Installing from the zip file
  * Running something like tests/free.exe from the cygwin and cmd command line
- * Installing as a Visual Studio External Tool and running on a sample project with bugs
+ * Installing as a Visual Studio External Tool and running on a sample project with bugs.  Try to test this with as many versions of Visual Studio ({2005, 2008, 2010, 2012} x {Professional, Express}) as possible.
 
 = Upload Packages =
 
