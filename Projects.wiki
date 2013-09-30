@@ -331,6 +331,9 @@ insert probes/callouts/hooks at certain points during execution
 
 *Prerequisites*: C programming, x86/amd64 knowledge.
 
+See also:
+ * [http://code.google.com/p/dynamorio/issues/detail?id=1281 issue 1281]
+
 == Add DynamoRIO IPC support ==
 
 We would like to augment DynamoRIO's IPC API support, as using native API's
