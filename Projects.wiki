@@ -2,13 +2,9 @@
 
 <wiki:toc max_depth="2" />
 
-= Google Summer of Code ==
+= Google Summer of Code Projects =
 
-While this is a general list of projects we would like to see worked on by any contributor, it is also geared toward potential [http://www.google-melange.com/gsoc/homepage/google/gsoc2013 Google Summer of Code] students.  Our goals for the Summer of Code program are:
-
- # We would like to give students interested in dynamic tools an opportunity to contribute to real-world, in-use-in-industry tools.
- # We hope to grow our community of developers.
- # Finally, we would love to have progress made on the projects on our ideas list, which we may not have the resources to complete otherwise.
+See our [http://drmemory.org/projects.html student project list], targeted toward potential [http://www.google-melange.com/gsoc/homepage/google/gsoc2013 Google Summer of Code] students.
 
 = General Prerequisites for Contributors ==
 
