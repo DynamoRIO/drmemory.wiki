@@ -8,8 +8,10 @@ of how seemingly trivial the change is!  *_All changes must be reviewed!_*
 
 == Review Mechanism ==
 
-There is a /reviews/ top-level directory and a codereview.cmake script for use as in DynamoRIO (see http://code.google.com/p/dynamorio/wiki/CodeReviews, though the script here lacks some of the features of the DynamoRIO script of the same name) but we normally use Rietveld directly.
+We use Rietveld for online code reviews.
 
 First, obtain [http://codereview.appspot.com/static/upload.py  upload.py].
 
 Then upload.py to create an issue.  Initially you will want to manually finalize the issue but you can fully automate it through arguments to upload.py.  Be sure to CC the drmemory-devs mailing list on every review.
+
+See http://code.google.com/p/dynamorio/wiki/CodeReviews for some tips on automating the use of upload.py.
