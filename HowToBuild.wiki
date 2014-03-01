@@ -375,3 +375,5 @@ environment variable is not set:
   echo 'set(base_cache "FLEX_SDK:PATH=/home/bruening/work/flex_sdk_4.1")' > flex.cmake
   ctest -S ../drmemory/package.cmake,preload=flex.cmake\;build=1
 }}}
+
+To diagnose build failures, look at the detailed output in the log files for each step (configure, build, test) in the `Testing/Temporary/` directory inside each build directory.
