@@ -43,10 +43,13 @@ If you have a reproducible problem where an application does not work properly u
 {{{
 -leaks_only -no_count_leaks -no_track_allocs
 }}}
-If the problem persists with all of the above options to Dr. Memory, try running under plain DynamoRIO.  This requires downloading [http://code.google.com/p/dynamorio/downloads/list/ the latest DynamoRIO]. 
+If the problem persists with all of the above options to Dr. Memory, try running under plain DynamoRIO.  You can run the version in the Dr. Memory package like this (ignore warnings about "incomplete installation"):
+
 {{{
-dynamorio/bin32/drrun <application and args>
+dynamorio/bin32/drrun -- <application and args>
 }}}
+
+Alternatively, download [http://code.google.com/p/dynamorio/downloads/list/ the latest standalone DynamoRIO]. 
 
 = Windows =
 To attach to a Dr. Memory process with the debugger, it's usually easiest to use the DynamoRIO -msgbox_mask flag which pops up a message box and pauses the app:
