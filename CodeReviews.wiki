@@ -10,6 +10,8 @@ of how seemingly trivial the change is!  *_All changes must be reviewed!_*
 
 We use Rietveld for online code reviews.  Make sure you have added any new files locally to version control prior to generating a diff using one of the methods below, as both of them use your version control system to create the diff for review.
 
+Also make sure you have built and tested your change using the [TestSuite#Pre-Commit_Test_Suite pre-commit test suite].
+
 === Code reviews using upload.py directly ===
 
 First, obtain [http://codereview.appspot.com/static/upload.py  upload.py].  You can use the copy in dynamorio/make/upload.py.
