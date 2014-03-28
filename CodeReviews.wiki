@@ -40,7 +40,7 @@ On Rietveld, iterate until you receive a "LGTM" ("Looks Good To Me") comment.  Y
 
 === Code reviews using `git cl` ===
 
-If you are using `git-svn`, you can use the `git cl` tool, which provides several benefits:
+If you are using `git-svn` (see UsingGit), you can use the `git cl` tool, which provides several benefits:
 
  # It keeps track of the code review issue number, making it easier to add a new patch to an existing review.
  # It automatically adds a link to the code review in the final subversion commit message.
