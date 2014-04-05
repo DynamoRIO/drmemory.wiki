@@ -8,14 +8,12 @@ Dr. Memory packages are hosted on [https://bintray.com/bruening/DrMemory Bintray
 
 The latest versions can be directly accessed here:
 
-  * [http://dl.bintray.com/bruening/DrMemory/DrMemory-Windows-1.7.0-5.exe Dr. Memory 1.7.0-5 installer for Windows]
+  * [https://bintray.com/bruening/DrMemory/DrMemory-Windows-installer/view Dr. Memory installer for Windows] ([http://dl.bintray.com/bruening/DrMemory/DrMemory-Windows-1.7.0-5.exe DrMemory-Windows-1.7.0-5.exe])
 
-  * [http://dl.bintray.com/bruening/DrMemory/DrMemory-Windows-1.7.0-5.zip Dr. Memory 1.7.0-5 zip file for portable/local installation]
+  * [https://bintray.com/bruening/DrMemory/DrMemory-Windows-portable/view Dr. Memory zip file for portable/local installation on Windows] ([http://dl.bintray.com/bruening/DrMemory/DrMemory-Windows-1.7.0-5.zip DrMemory-Windows-1.7.0-5.zip])
 
-  * [http://dl.bintray.com/bruening/DrMemory/DrMemory-Linux-1.7.0-5.tar.gz Dr. Memory 1.7.0-5 for Linux]
+  * [https://bintray.com/bruening/DrMemory/DrMemory-Linux/view Dr. Memory for Linux] ([http://dl.bintray.com/bruening/DrMemory/DrMemory-Linux-1.7.0-5.tar.gz DrMemory-Linux-1.7.0-5.tar.gz])
 
-  * [http://dl.bintray.com/bruening/DrMemory/DrMemory-MacOS-1.7.0-5.tar.gz Dr. Memory 1.7.0-5 for Mac]
+  * [https://bintray.com/bruening/DrMemory/DrMemory-MacOS/view Dr. Memory for Mac] ([http://dl.bintray.com/bruening/DrMemory/DrMemory-MacOS-1.7.0-5.tar.gz DrMemory-MacOS-1.7.0-5.tar.gz])
 
-  * [http://dl.bintray.com/bruening/DrMemory/DrMemory-1.7.0-5-Source.tar.gz Dr. Memory 1.7.0-5 source code]
-
-Access the downloads from the top-level page https://bintray.com/bruening/DrMemory for sha1 hashes and other information.
+  * [https://bintray.com/bruening/DrMemory/DrMemory-Source/view Dr. Memory source code] ([http://dl.bintray.com/bruening/DrMemory/DrMemory-1.7.0-5-Source.tar.gz DrMemory-1.7.0-5-Source.tar.gz])
