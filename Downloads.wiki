@@ -2,12 +2,12 @@
 
 = Packages Available for Download =
 
-  * [https://bintray.com/bruening/DrMemory/DrMemory-Windows-installer/view | Dr. Memory installer for Windows]
+  * [https://bintray.com/bruening/DrMemory/DrMemory-Windows-installer/view Dr. Memory installer for Windows]
 
-  * [https://bintray.com/bruening/DrMemory/DrMemory-Windows-portable/view | Dr. Memory zip file for portable/local installation]
+  * [https://bintray.com/bruening/DrMemory/DrMemory-Windows-portable/view Dr. Memory zip file for portable/local installation]
 
-  * [https://bintray.com/bruening/DrMemory/DrMemory-Linux/view | Dr. Memory for Linux]
+  * [https://bintray.com/bruening/DrMemory/DrMemory-Linux/view Dr. Memory for Linux]
 
-  * [https://bintray.com/bruening/DrMemory/DrMemory-MacOS/view | Dr. Memory for Mac]
+  * [https://bintray.com/bruening/DrMemory/DrMemory-MacOS/view Dr. Memory for Mac]
 
-  * [https://bintray.com/bruening/DrMemory/DrMemory-Source/view | Dr. Memory source code]
+  * [https://bintray.com/bruening/DrMemory/DrMemory-Source/view Dr. Memory source code]
