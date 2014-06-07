@@ -193,7 +193,7 @@ Now you can select the parameters to configure your build.  The main
 parameters are as follows:
 
  * TOOL_DR_HEAPSTAT = whether to build Dr. Heapstat instead of Dr. Memory
- * CMAKE_BUILD_TYPE = whether to build Debug or Release
+ * CMAKE_BUILD_TYPE = whether to build Debug or RelWithDebInfo
 
 Note that the DynamoRIO build options are present as advanced options but
 in general should be ignored as Dr. Memory sets the appropriate settings.
@@ -233,7 +233,7 @@ on Windows or `make` on Linux.
 
 For a release build on Windows, you'll need to use:
 {{{
-cmake --build . --config Release
+cmake --build . --config RelWithDebInfo
 }}}
 
 == Configuring in Batch Mode ==
@@ -281,7 +281,7 @@ to do a `make clean` prior to building as CMake does not perform
 dependence checking on this type of modification.  As an example:
 
 {{{
-  cmake -DCMAKE_BUILD_TYPE=Release .
+  cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo .
   make clean
 }}}
 
@@ -302,7 +302,7 @@ An exception is CMake 2.8.4, which uses MSBuild by default, but does not build
 in parallel without passing the "/m" flag to MSBuild:
 
 {{{
-cmake --build . --target Release -- /m
+cmake --build . --target RelWithDebInfo -- /m
 }}}
 
 MSBuild summarizes all build warnings and errors at the end of the run, unlike
@@ -321,7 +321,7 @@ Don't forget to pass the "/m" flag (after "--") as shown above when building.
 To request verbose build information, use the "/v:diag" flag:
 
 {{{
-cmake --build . --target Release -- /m /v:diag
+cmake --build . --target RelWithDebInfo -- /m /v:diag
 }}}
 
 Here is a sample bash function to make building easier within Cygwin:
@@ -345,6 +345,10 @@ See the [http://code.google.com/p/dynamorio/wiki/HowToBuild Qt DrGUI extension b
 
 = Building a Release Package =
 
+See NewRelease for information on procedures when releasing an official new
+version of Dr. Memory.  This section describes how to build a local
+package.
+
 Use the package.cmake CTest script to build a release package.  On Linux,
 this is a tarball; on Windows, both a zip file and an installation
 executable are built.  The Windows installer is only built, however, if
@@ -364,16 +368,6 @@ The arguments to a ctest script are ;-separated (but the ; must be escaped
 for most shells) and separated from the script name by a comma.
 
 To set a CMake variable for a CTest script, create a file and pass it
-in via the preload argument to package.cmake.  Here is how to build a
-package that includes both Dr. Memory and Dr. Heapstat when the FLEXROOT
-environment variable is not set:
-
-{{{
-  svn checkout http://drmemory.googlecode.com/svn/trunk/ drmemory
-  mkdir build_package
-  cd build_package
-  echo 'set(base_cache "FLEX_SDK:PATH=/home/bruening/work/flex_sdk_4.1")' > flex.cmake
-  ctest -S ../drmemory/package.cmake,preload=flex.cmake\;build=1
-}}}
+in via the preload argument to package.cmake.
 
 To diagnose build failures, look at the detailed output in the log files for each step (configure, build, test) in the `Testing/Temporary/` directory inside each build directory.
