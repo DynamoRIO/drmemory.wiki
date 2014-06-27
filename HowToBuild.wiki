@@ -241,7 +241,7 @@ cmake --build . --config RelWithDebInfo
 Instead of interactive configuration you can pass all your parameter
 changes to CMake on the command line.  For example:
 
-On Windows:
+On Windows, with code checked out into the current directory named `src`:
 {{{
 mkdir ../build
 cd ../build
@@ -249,7 +249,7 @@ cmake -G"Visual Studio 9 2008" -DCMAKE_BUILD_TYPE=Debug ../src
 cmake --build .
 }}}
 
-On Linux:
+On Linux, with code checked out into the current directory named `src`:
 {{{
 mkdir ../build
 cd ../build
@@ -310,7 +310,7 @@ devenv.  It is also a little faster than devenv (when parallel building is
 enabled).  There are some general outstanding issues with MSBuild, but it seems
 to work well for Dr. Memory with Visual Studio 2010.  To request MSBuild set the
 CMAKE_MAKE_PROGRAM variable at configuration time.  In a Visual Studio Command
-Prompt, MSBuild is on the PATH, so the absolute path is not needed:
+Prompt, MSBuild is on the PATH, so the absolute path is not needed (here the code is checked out into the current directory named `src`):
 
 {{{
 cmake -G"Visual Studio 10" -DCMAKE_MAKE_PROGRAM:FILEPATH=MSBuild ../src
