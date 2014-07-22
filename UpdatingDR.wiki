@@ -27,7 +27,7 @@ If Dr. Memory's sources are being changed to require this new version of DR, app
 
 If Dr. Memory won't build, or shouldn't be built, with any older version of DR, also update the set of the "DynamoRIO_VERSION_REQUIRED" variable in trunk/CMakeLists.txt.
 
-Now run the Dr. Memory test suite to ensure it's happy with the updated DR.
+Now run the Dr. Memory test suite *with an embedded DR, not with an already-built DR* to ensure it's happy with the updated DR.
 
 Finally:
 
