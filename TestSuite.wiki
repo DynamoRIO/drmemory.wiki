@@ -141,3 +141,7 @@ cd \derek\drmemory\build_suite
 
 "c:\Program Files (x86)\CMake 2.8\bin\ctest.exe" -V -S c:/derek/drmemory/src/tests/runsuite.cmake
 }}}
+
+== Embedded Versus Separate DynamoRIO ==
+
+DynamoRIO is included inside the Dr. Memory source tree as an svn:externals property.  We support both building that embedded DR along with pointing to an already-built separate DR export tree.  Whenever a new feature from DynamoRIO is used within Dr. Memory, be sure to update the svn:externals following the instructions at UpdatingDR.  In addition, be sure to run the pre-commit test suite using the embedded DR, or be very careful if using an external DR that it matches the svn:externals version.
