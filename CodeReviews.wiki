@@ -14,7 +14,7 @@ Also make sure you have built and tested your change using the [TestSuite#Pre-Co
 
 === Code reviews using upload.py directly ===
 
-First, obtain [http://codereview.appspot.com/static/upload.py  upload.py].  You can use the copy in dynamorio/make/upload.py.
+First, obtain [http://codereview.appspot.com/static/upload.py  upload.py].  You can use the copy in dynamorio/make/upload.py. Note that this upload.py will not work with python 3 as of now. You will get syntax errors.
 
 Then execute upload.py to create an issue.  Initially you will want to manually finalize the issue by examining and editing the code review page created by upload.py.   Once the issue description and patchset contents are how you want them to appear, publish the review ("Publish+Mail Comments") in order to send email asking for a review.
 
