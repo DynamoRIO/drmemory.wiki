@@ -36,6 +36,6 @@ You'll need to manually update the separate DynamoRIO checkout, however, wheneve
 
 Do not use the linked or embedded DynamoRIO checkout for development!  Treat it as a read-only copy and only update it when the svn:externals is also updated.  Use a separate DynamoRIO checkout for active development.
 
-# !GoogleTest
+# GoogleTest
 
-Dr. Memory contains another svn:externals embedded checkout for !GoogleTest, in third_party/googletest/.  When using git-svn, this directory needs to be a symbolic link to or a copy of the corresponding directory of a subversion checkout.  See the DynamoRIO section above for how to make symbolic links as junctions on Windows.
+Dr. Memory contains another svn:externals embedded checkout for GoogleTest, in third_party/googletest/.  When using git-svn, this directory needs to be a symbolic link to or a copy of the corresponding directory of a subversion checkout.  See the DynamoRIO section above for how to make symbolic links as junctions on Windows.

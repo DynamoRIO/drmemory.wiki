@@ -104,7 +104,7 @@ If you're debugging a custom build, please ZIP the DMP file together with your `
 
 ## Application Callstack
 
-You can get a callstack of the application by pointing windbg at the frame pointer, stack pointer, and pc to use.  A common scenario is when the current windbg frame has a {{{dr_mcontext_t**}}} variable named "mc", and  the pc is inside an app_loc_t var named "loc":
+You can get a callstack of the application by pointing windbg at the frame pointer, stack pointer, and pc to use.  A common scenario is when the current windbg frame has a `dr_mcontext_t**` variable named "mc", and  the pc is inside an app_loc_t var named "loc":
 
 ```
 kb =@@(mc->ebp) @@(mc->esp) @@(loc->u.addr.pc)
