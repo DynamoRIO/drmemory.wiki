@@ -1,29 +1,29 @@
-#summary Instructions for building Dr. Memory
-#labels Phase-Deploy
-<wiki:toc max_depth="2" />
+# Instructions for building Dr. Memory
 
-= Pre-Built Packages =
+<!-- No auto-Table of Contents support! -->
+
+# Pre-Built Packages
 
 If you don't need to modify Dr. Memory and just want a build more recent than the last official release, you can get packages built after every commit from: http://build.chromium.org/p/client.drmemory/builds/
 
-= Components =
+# Components
 
 The Dr. Memory code base contains two tools:
-  # Dr. Memory: memory debugging tool
-  # Dr. Heapstat: memory profiling tool
+  1. Dr. Memory: memory debugging tool
+  1. Dr. Heapstat: memory profiling tool
 
 Which tool to build is determined by whether the TOOL_DR_HEAPSTAT CMake
 variable is enabled.
 
-Both tools use the [http://dynamorio.org DynamoRIO dynamic instrumentation tool platform].  The sources for the version of DynamoRIO needed is included as an svn external in trunk/dynamorio.  By default, a Dr. Memory build also builds DynamoRIO from these embedded sources.  You can also point at a separate DynamoRIO build if you have built it or downloaded it separately, using the DynamoRIO_DIR CMake variable.
+Both tools use the [DynamoRIO dynamic instrumentation tool platform](http://dynamorio.org).  The sources for the version of DynamoRIO needed is included as an svn external in trunk/dynamorio.  By default, a Dr. Memory build also builds DynamoRIO from these embedded sources.  You can also point at a separate DynamoRIO build if you have built it or downloaded it separately, using the DynamoRIO_DIR CMake variable.
 
-= Windows Setup =
+# Windows Setup
 
 You'll need to install a compiler, the Debugging Tools for Windows, CMake, and a few other tools in order to build Dr. Memory
 on Windows.  Since Dr. Memory also builds DynamoRIO, you can follow the
-[http://code.google.com/p/dynamorio/wiki/HowToBuild setup instructions for DynamoRIO].  We summarize what is needed here for the specific DynamoRIO build built by Dr. Memory.
+[setup instructions for DynamoRIO](http://code.google.com/p/dynamorio/wiki/HowToBuild).  We summarize what is needed here for the specific DynamoRIO build built by Dr. Memory.
 
-== Compiler ==
+## Compiler
 
 For the compiler, install either Visual Studio 2013, Visual Studio 2012, Visual Studio 2010, Visual Studio 2008,
 Visual Studio 2005, or
@@ -34,7 +34,7 @@ instructions.  From the command line, set up the path and environment
 variables for Visual Studio as normal: run the `vcvars` batch file, either manually in a cmd shell or by running the Visual Studio Command Prompt which has a Start Menu entry under Visual Studio Tools,
 or translate the vcvars environment variables into cygwin bash.
 
-== Debugging Tools for Windows ==
+## Debugging Tools for Windows
 
 Dr. Memory needs redistributable copies of dbghelp.dll and symsrv.dll.
 These are available in a Visual Studio or SDK installation that has the
@@ -49,25 +49,25 @@ location (i.e., other than `$SYSTEMDRIVE/WINDDK/3790.1830` or
 `$SYSTEMDRIVE/WINDDK/6000`) then you must point the DDKROOT environment
 variable at the base of the DDK/WDK:
 
-{{{
+```
 export DDKROOT=`cygpath -dm ~/WINDDK/6000/`
-}}}
+```
 
 Alternatively, you can point at a redistributable copy of dbghelp.dll of at
 least version 6.3 with the CMake variable DBGHELP_DLL and at a version of
 symsrv.dll with the CMake variable SYMSRV_DLL.
 
-== CMake ==
+## CMake
 
-You need CMake for Windows (_not_ for Cygwin, as we need to pass paths with
-drive letters to our compiler), at least version 2.8.10.1, but *not version 3.x* (we do not yet support CMake 3.x).  You can download a
+You need CMake for Windows (*not* for Cygwin, as we need to pass paths with
+drive letters to our compiler), at least version 2.8.10.1, but **not version 3.x** (we do not yet support CMake 3.x).  You can download a
 binary installation here:
 
   http://www.cmake.org/cmake/resources/software.html
 
 Install CMake and put its bin directory on the path for your shell.
 
-== Other Tools ==
+## Other Tools
 
 To build the Dr. Heapstat data visualizer, the Flex SDK and Java are
 required.  We have tested versions 3.3, 3.4, and 4.1 of the Flex SDK.  It
@@ -76,9 +76,9 @@ variable BUILD_VISUALIZER to ON, and then set the CMake variable FLEX_SDK
 to point at the base of the directory where you unzipped the SDK files, or
 set the FLEXROOT environment variable to point there:
 
-{{{
+```
 export FLEXROOT=/home/bruening/work/flex_sdk_4.1
-}}}
+```
 
 For Java, if the java interpreter is not found by CMake, set the JAVA CMake
 variable.  On Windows all that's needed is the Java runtime environment
@@ -97,32 +97,32 @@ documentation is always built, so this is required.
 
 To build a Windows installation packagage (with an installer, instead of
 just a zip file for local installs), you will need to have
-[http://nsis.sourceforge.net NSIS] installed.  If NSIS is not found, there
+[NSIS](http://nsis.sourceforge.net) installed.  If NSIS is not found, there
 will not be an error, but only the zip package on Windows will be built.
-Your NSIS install must be patched with the [http://nsis.sourceforge.net/Special_Builds "Large Strings" build] in order to support long PATHs.  A configure-time check ensures this is in place.  See [http://code.google.com/p/drmemory/issues/detail?id=1029 Issue 1029] for more information.
+Your NSIS install must be patched with the ["Large Strings" build](http://nsis.sourceforge.net/Special_Builds) in order to support long PATHs.  A configure-time check ensures this is in place.  See [Issue 1029](http://code.google.com/p/drmemory/issues/detail?id=1029) for more information.
 
 In order to build DynamoRIO you must have a version of perl.  It can be
 either a Cygwin perl or a native Windows perl.
 
 ----------------
 
-= Linux Setup =
+# Linux Setup
 
 In order to build you'll need the following packages:
 
-  * gcc
-  * binutils
-  * cmake (at least version 2.8.10.1, but *not version 3.x*)
-  * perl
+  - gcc
+  - binutils
+  - cmake (at least version 2.8.10.1, but **not version 3.x**)
+  - perl
 
 To build Dr. Heapstat you will additionally need:
 
-  * Flex SDK
-  * Java
+  - Flex SDK
+  - Java
 
 In order to build the documentation, you will additionally need:
 
-  * doxygen
+  - doxygen
 
 We have tested the following versions of gcc: 4.7.2, 4.4.3, 4.3.0, 4.1.2, and 3.4.3.
 
@@ -137,7 +137,7 @@ packages).
 
 ----------------
 
-= Building with CMake =
+# Building with CMake
 
 If you have all the required tools installed in standard locations, CMake
 will find them automatically.  Only the Flex SDK and the DDK (which is only
@@ -147,7 +147,7 @@ If you set the FLEXROOT and DDKROOT environment variables as specified
 above, then CMake should find all your tools without any custom CMake
 variable settings.
 
-== Configuring Your Build ==
+## Configuring Your Build
 
 First, configure your compiler.  On Windows this means setting up the
 environment variables (including `PATH`).  On Linux, if your compiler
@@ -155,10 +155,10 @@ supports both 64-bit and 32-bit targets, you can select the non-default
 type by setting the `CFLAGS` and `CXXFLAGS` environment variables to the
 flags used to change your compiler's target.  For example, for gcc:
 
-{{{
+```
 export CXXFLAGS=-m32
 export CFLAGS=-m32
-}}}
+```
 
 Next, in your shell (which you have set up for building with your
 compiler), create a build directory.  Out-of-source builds are supported
@@ -170,18 +170,18 @@ directory, pointing at the source directory.  For example, if your current
 directory is the base of the DynamoRIO tree:
 
 On Windows, from a Cygwin bash shell:
-{{{
+```
 mkdir build
 cd build
 CMakeSetup ..
-}}}
+```
 
 On Linux:
-{{{
+```
 mkdir build
 cd build
 cmake-gui ..
-}}}
+```
 
 Alternatively, `ccmake`, the curses-based GUI, can be used on Linux. 
 
@@ -192,8 +192,8 @@ Studio 8 2005); on Linux, press Configure and then select "Unix Makefiles"
 Now you can select the parameters to configure your build.  The main
 parameters are as follows:
 
- * TOOL_DR_HEAPSTAT = whether to build Dr. Heapstat instead of Dr. Memory
- * CMAKE_BUILD_TYPE = whether to build Debug or RelWithDebInfo
+ - TOOL_DR_HEAPSTAT = whether to build Dr. Heapstat instead of Dr. Memory
+ - CMAKE_BUILD_TYPE = whether to build Debug or RelWithDebInfo
 
 Note that the DynamoRIO build options are present as advanced options but
 in general should be ignored as Dr. Memory sets the appropriate settings.
@@ -203,10 +203,10 @@ configuration step and generate the Makefiles.  It is normal to see
 messages like this for various types (uint, ushort, bool, byte, sbyte,
 uint32, uint64, int32, int64):
 
-{{{
+```
 -- Check size of bool 
 -- Check size of bool - failed 
-}}}
+```
 
 This is really a check for the existence of a typedef and it is normal for
 some such checks to print a "failure" message.
@@ -215,84 +215,84 @@ On Windows, if you have both `cl` and `gcc` on your path, you can ensure
 that CMake selects `cl` by setting the `CC` and `CXX` environment
 variables.  For example:
 
-{{{
+```
 CC=cl CXX=cl cmake ..
-}}}
+```
 
 To improve compilation speed on Windows, if you have CMake 2.8 or later,
 you can turn off the progress and status messages with this CMake define:
 
-{{{
+```
 -DCMAKE_RULE_MESSAGES:BOOL=OFF
-}}}
+```
 
-== Building and Installing ==
+## Building and Installing
 
 After the configuration step is complete, type `cmake --build .`
 on Windows or `make` on Linux.
 
 For a release build on Windows, you'll need to use:
-{{{
+```
 cmake --build . --config RelWithDebInfo
-}}}
+```
 
-== Configuring in Batch Mode ==
+## Configuring in Batch Mode
 
 Instead of interactive configuration you can pass all your parameter
 changes to CMake on the command line.  For example:
 
 On Windows, with code checked out into the current directory named `src`:
-{{{
+```
 mkdir ../build
 cd ../build
 cmake -G"Visual Studio 9 2008" -DCMAKE_BUILD_TYPE=Debug ../src
 cmake --build .
-}}}
+```
 
 On Linux, with code checked out into the current directory named `src`:
-{{{
+```
 mkdir ../build
 cd ../build
 cmake -DCMAKE_BUILD_TYPE=Debug ../src
 make
-}}}
+```
 
 Developers may wish to pass `-DCMAKE_VERBOSE_MAKEFILE=1` to CMake in order
 to see the compilation command lines.  They can alternatively be seen for
 any individual build with `make VERBOSE=1`.
 
-== Re-Configuring ==
+## Re-Configuring
 
 You can re-run the configure step, using the same parameters that you
 originally used, in two ways:
 
-{{{
+```
   make rebuild_cache
-}}}
+```
 
 Or:
 
-{{{
+```
   cmake .
-}}}
+```
 
 With the latter command you can also change the configuration, but be sure
 to do a `make clean` prior to building as CMake does not perform
 dependence checking on this type of modification.  As an example:
 
-{{{
+```
   cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo .
   make clean
-}}}
+```
 
-== Using Ninja For Better Error Messages, Faster Builds, and Proper Incremental Builds ==
+## Using Ninja For Better Error Messages, Faster Builds, and Proper Incremental Builds
 
 Ninja is a new build system that provides a much better build experience
 from the command line.  We highly recommend using it on Windows.  Follow
 the
-[http://code.google.com/p/dynamorio/wiki/HowToBuild#Using_Ninja_For_Better_Error_Messages,_Faster_Builds,_and_Proper DynamoRIO instructions for using Ninja].
+[DynamoRIO instructions for using Ninja](http://code.google.com/p/dynamorio/wiki/HowToBuild#Using_Ninja_For_Better_Error_Messages,_Faster_Builds,_and_Proper).
 
-== Using MSBuild For Better Error Messages And Faster Builds ==
+## Using MSBuild For Better Error Messages And Faster Builds
 
 We recommend Ninja (see above) over MSBuild, but we're leaving the
 information on MSBuild here as it is recommended over devenv.
@@ -301,9 +301,9 @@ By default, CMake will use devenv when building for Visual Studio generators.
 An exception is CMake 2.8.4, which uses MSBuild by default, but does not build
 in parallel without passing the "/m" flag to MSBuild:
 
-{{{
+```
 cmake --build . --target RelWithDebInfo -- /m
-}}}
+```
 
 MSBuild summarizes all build warnings and errors at the end of the run, unlike
 devenv.  It is also a little faster than devenv (when parallel building is
@@ -312,38 +312,38 @@ to work well for Dr. Memory with Visual Studio 2010.  To request MSBuild set the
 CMAKE_MAKE_PROGRAM variable at configuration time.  In a Visual Studio Command
 Prompt, MSBuild is on the PATH, so the absolute path is not needed (here the code is checked out into the current directory named `src`):
 
-{{{
+```
 cmake -G"Visual Studio 10" -DCMAKE_MAKE_PROGRAM:FILEPATH=MSBuild ../src
-}}}
+```
 
 Don't forget to pass the "/m" flag (after "--") as shown above when building.
 
 To request verbose build information, use the "/v:diag" flag:
 
-{{{
+```
 cmake --build . --target RelWithDebInfo -- /m /v:diag
-}}}
+```
 
 Here is a sample bash function to make building easier within Cygwin:
 
-{{{
+```
 function build {
     config=`grep ^CMAKE_CONFIGURATION_TYPES:S CMakeCache.txt | sed 's/^.*=//'`
     /usr/bin/time cmake --build . --config $config -- /m
 }
-}}}
+```
 
-== Using Unix Makefiles On Windows For Parallel Builds ==
+## Using Unix Makefiles On Windows For Parallel Builds
 
-See the [http://code.google.com/p/dynamorio/wiki/HowToBuild parallel build instructions for DynamoRIO].
+See the [parallel build instructions for DynamoRIO](http://code.google.com/p/dynamorio/wiki/HowToBuild).
 
-== Building the Qt Dr. Heapstat visualizer ==
+## Building the Qt Dr. Heapstat visualizer
 
-See the [http://code.google.com/p/dynamorio/wiki/HowToBuild Qt DrGUI extension build instructions for DynamoRIO].
+See the [Qt DrGUI extension build instructions for DynamoRIO](http://code.google.com/p/dynamorio/wiki/HowToBuild).
 
 ----------------
 
-= Building a Release Package =
+# Building a Release Package
 
 See NewRelease for information on procedures when releasing an official new
 version of Dr. Memory.  This section describes how to build a local
@@ -352,17 +352,17 @@ package.
 Use the package.cmake CTest script to build a release package.  On Linux,
 this is a tarball; on Windows, both a zip file and an installation
 executable are built.  The Windows installer is only built, however, if
-[http://nsis.sourceforge.net NSIS] is installed on your machine.  See the instructions under Other Tools for how to appropriately patch NSIS.
+[NSIS](http://nsis.sourceforge.net) is installed on your machine.  See the instructions under Other Tools for how to appropriately patch NSIS.
 
 Launch package.cmake using `ctest -S`.  Here is an example of building a
 Dr. Memory package from the current sources:
 
-{{{
+```
   svn checkout http://drmemory.googlecode.com/svn/trunk/ drmemory
   mkdir build_package
   cd build_package
   ctest -S ../drmemory/package.cmake,drmem_only\;build=1
-}}}
+```
 
 The arguments to a ctest script are ;-separated (but the ; must be escaped
 for most shells) and separated from the script name by a comma.

@@ -1,6 +1,5 @@
-#summary Coding conventions for Dr. Memory
-#labels Phase-Implementation
+# Coding conventions for Dr. Memory
 
-= Coding Style Conventions =
+# Coding Style Conventions
 
-We are following the [http://code.google.com/p/dynamorio/wiki/CodeStyle DynamoRIO Coding Style Conventions]
+We are following the [DynamoRIO Coding Style Conventions](http://code.google.com/p/dynamorio/wiki/CodeStyle)
