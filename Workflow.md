@@ -124,3 +124,5 @@ Run `git checkout <hash>` to update DynamoRIO to that hash:
 cd dynamorio
 git checkout 0c81acfc9aaea949e6f6ecfe0b4157c06a014dda
 ```
+
+For more details, see [UpdatingDR](UpdatingDR).
