@@ -1,5 +1,3 @@
-# Links to download Dr. Memory packages
-
 # Packages Available for Download
 
 Dr. Memory packages are hosted on [Bintray](https://bintray.com/bruening/DrMemory) at https://bintray.com/bruening/DrMemory.
