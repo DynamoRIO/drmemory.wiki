@@ -137,7 +137,9 @@ set DDKROOT=C:/derek/ddk
 set FLEXROOT=C:/derek/flex_sdk_4.1
 
 cd \derek\drmemory
-svn checkout http://drmemory.googlecode.com/svn/trunk/ src
+git clone https://github.com/DynamoRIO/drmemory.git
+cd drmemory
+git submodule update --init
 
 cd \derek\drmemory\build_suite
 

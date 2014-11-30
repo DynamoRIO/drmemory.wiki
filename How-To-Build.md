@@ -358,7 +358,10 @@ Launch package.cmake using `ctest -S`.  Here is an example of building a
 Dr. Memory package from the current sources:
 
 ```
-  svn checkout http://drmemory.googlecode.com/svn/trunk/ drmemory
+  git clone https://github.com/DynamoRIO/drmemory.git
+  cd drmemory
+  git submodule update --init
+  cd ..
   mkdir build_package
   cd build_package
   ctest -S ../drmemory/package.cmake,drmem_only\;build=1
