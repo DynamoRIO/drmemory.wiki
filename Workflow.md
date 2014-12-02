@@ -126,3 +126,42 @@ git checkout 0c81acfc9aaea949e6f6ecfe0b4157c06a014dda
 ```
 
 For more details, see [UpdatingDR](UpdatingDR).
+
+## Splitting up a feature branch
+
+If you want to split off the first commit or two from a feature branch and
+you issue a command like this:
+
+```
+git checkout -b tocheckin 35d4e9c87de22ec9b3a8a110cae2d83821c88ee0
+```
+
+The `tocheckin` branch will not be a tracking branch, and thus the `git
+dcommit` will not work.  You'll need to issue this command:
+
+```
+git branch --set-upstream-to=origin/master tocheckin
+```
+
+If you've run the development setup script, you can run both commands at
+once with:
+
+```
+git split tocheckin 35d4e9c87de22ec9b3a8a110cae2d83821c88ee0
+```
+
+## Useful aliases
+
+Some potentially useful aliases that are not in the development setup
+script include the common tasks of looking at the log of changes versus the
+remote master:
+
+```
+git config alias.dlog "log --stat origin/master.."
+```
+
+And looking at the full diff versus the remote master:
+
+```
+git config alias.ddiff "diff origin/master.."
+```

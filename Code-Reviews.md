@@ -31,7 +31,7 @@ You can fully automate publishing of reviews through arguments to upload.py.  He
 function drmemreview {
     echo "Reviewer: $1" > /tmp/diffnotes
     echo $2 >> /tmp/diffnotes
-    git log ${3:-master..} | sed '/^commit/d;/^Author/d;/^Date/d;s/^    //;' >> /tmp/diffnotes
+    git log ${3:-origin/master..} | sed '/^commit/d;/^Author/d;/^Date/d;s/^    //;' >> /tmp/diffnotes
     /my/drmemory/checkout/dynamorio/make/upload.py -y -r $1 $4 -t "$2" -F /tmp/diffnotes --send_mail --cc=drmemory-devs_at_googlegroups.com ${3:-origin/master..}
 }
 ```
