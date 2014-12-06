@@ -1,86 +1,137 @@
-# Code review policies
-
 # Code Reviews
 
-A code review is required for any change to the trunk of the svn repository
-or a branch that is not private to a single developer.  This is regardless
-of how seemingly trivial the change is!  ***All changes must be reviewed!***
+A code review is required for any change to the central repository.  This
+is regardless of how seemingly trivial the change is!  ***All changes must
+be reviewed!***
 
-## Review Mechanism
+## The Review Process
 
-We use Rietveld for online code reviews.  Make sure you have added any new files locally to version control prior to generating a diff using one of the methods below, as both of them use your version control system to create the diff for review.
+We use web-based reviews using the [Rietveld code review
+site](codereview.appspot.com).  We upload review requests using the python
+script `make/upload.py`, which was obtained from
+http://codereview.appspot.com/static/upload.py.  We use a front-end script
+`make/git/git_review.sh`, accessed via the alias `git review`.  Be sure
+that you have run the development setup script `make/git/devsetup.sh` and
+that python is on your path.
 
-Also make sure you have built and tested your change using the [pre-commit test suite](TestSuite#Pre-Commit_Test_Suite).
+We support one commit per branch, so use a separate branch to review each
+piece of a large feature that is intended to be a separate push to the
+central repository.
 
-### Code reviews using upload.py directly
+### Requesting a Review
 
-First, obtain [upload.py](http://codereview.appspot.com/static/upload.py).  You can use the copy in dynamorio/make/upload.py. Note that this upload.py will not work with python 3 as of now. You will get syntax errors.
+Make sure you have built and tested your changes using the [pre-commit test
+suite](Test-Suite) before requesting a review.  Re-run
+the test suite after merging or making any changes during the review
+process, prior to the final push.
 
-Then execute upload.py to create an issue.  Initially you will want to manually finalize the issue by examining and editing the code review page created by upload.py.   Once the issue description and patchset contents are how you want them to appear, publish the review ("Publish+Mail Comments") in order to send email asking for a review.
-
-Be sure to CC the drmemory-devs googlegroups mailing list on every review.  If you are not already a member of that group you may want to request membership.
-
-You can fully automate publishing of reviews through arguments to upload.py.  Here is a sample bash function for automating code reviews (replace "*at*" appropriately):
-
-```
-# sample usage: drmemreview john.doe@gmail.com "i#123456: fix Windows 98 leak checking"
-# arg 1: reviewer email
-# arg 2: title of review (usually prefixed by issue tracker #)
-# arg 3 (optional): passed straight to "git diff" for a custom diff
-# arg 4 (optional): additional args to upload.py (e.g., "-i nnnnn" to update an existing review #nnnnn)
-function drmemreview {
-    echo "Reviewer: $1" > /tmp/diffnotes
-    echo $2 >> /tmp/diffnotes
-    git log ${3:-origin/master..} | sed '/^commit/d;/^Author/d;/^Date/d;s/^    //;' >> /tmp/diffnotes
-    /my/drmemory/checkout/dynamorio/make/upload.py -y -r $1 $4 -t "$2" -F /tmp/diffnotes --send_mail --cc=drmemory-devs_at_googlegroups.com ${3:-origin/master..}
-}
-```
-
-On Rietveld, iterate until you receive a "LGTM" ("Looks Good To Me") comment.  You can re-run upload.py with the -i nnn argment to add a new patchset to an existing review (for the above function, pass that as the 4th argument).
-
-### Code reviews using `git cl`
-
-If you are using `git-svn` (see UsingGit), you can use the `git cl` tool, which provides several benefits:
-
- 1. It keeps track of the code review issue number, making it easier to add a new patch to an existing review.
- 1. It automatically adds a link to the code review in the final subversion commit message.
-
-First, obtain `git-cl`:
+Request a review by running:
 
 ```
-cd <somedir>
-git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
+git review
 ```
 
-Now add `<somedir>/depot_tools` to your path so that `git-cl` is on the path.
-
-Next, perform a one-time configuration inside your git checkout (replacing "*at*" with "@") by running `git cl config`.  Just press enter for all but the CC list and the ViewVC URL, as follows:
-
-```
-% git cl config
-Rietveld server (host[[https://codereview.appspot.com](:port])):
-CC list:drmemory-devs_at_googlegroups.com
-Private flag (rietveld only):
-Tree status URL:
-ViewVC URL:http://code.google.com/p/drmemory/source/detail?r=
-Bug Prefix:
-```
-
-Now you can create a new code review by running `git cl upload` in the git branch where your code change is locally committed.  The `git-cl` tool supports only one changelist for review per branch, so use a separate branch for each code change you'd like reviewed.
-
-The `git cl upload` command will prompt you for the code review description.  In addition to adding a summary of the code changes, use the "BUG=" and "R=" fields to specify the issue tracker number and the reviewer.  For example:
+The review script will ask you for the email address of the reviewer.  You
+can pass it directly via `-r`:
 
 ```
-When setting a menu item, MENUITEMINFOW.dwTypeData's string must be
-walked (null-terminated) to find the size, as MENUITEMINFOW.cch is
-ignored.
-
-BUG=1463
-R=reviewer@email.address
+git review -r john.doe@emails.r.us
 ```
 
-Now navigate to the review page and publish it ("Publish+Mail Comments") in order to send email asking for a review.  You can alternatively run `git cl upload --send-mail` to publish the review automatically.
+The `git review` command creates a new page on the Rietveld site.  It
+should print some output similar to this:
 
-To add a new patchset to the review, simply commit it locally and run `git cl upload` again.  Publish the new patchset with a comment like "PTAL" ("Please Take A Look") to notify the reviewer that a new patchset is available for review.
+```
+% git review -r john.doe@emails.r.us
+Creating a new code review request.
+Uploading the review...
+Upload server: codereview.appspot.com (change with -s/--server)
+Loaded authentication cookies from /home/john.doe/.codereview_upload_cookies
+Issue created. URL: http://codereview.appspot.com/187770044
+Uploading base file for make/git/git_review.sh
+Uploading base file for make/git/devsetup.sh
+[review 39db994] Add new code review front end: "git review"
+ 2 files changed, 160 insertions(+), 1 deletion(-)
+ create mode 100755 make/git/git_review.sh
+```
 
-Once you've iterated until a "LGTM" is received from the reviewer, commit using `git cl dcommit` (instead of `git svn dcommit`) in order to attach the review URL and to clear the changelist state from the git branch.
+The line that says `Issue created.  URL:` gives the URL of the review page
+(in this case, http://codereview.appspot.com/187770044).  The `git review`
+command automatically sends email to the reviewer and to the drmemory-devs
+googlegroups mailing list.
+
+The initial `git review` command edits your commit message to include a
+comment that points at the review page:
+
+```
+Review-URL: https://codereview.appspot.com/187770044
+```
+
+That provides a record of the review and associates it permanently with
+this set of code changes.
+
+### Additional Patchsets
+
+Upon receiving the email requesting a review, the reviewer will visit the
+page and add comments, including comments on individual lines.  Once the
+reviewer "publishes" the comments, you will receive an email.  You should
+view the comments, address them in your code, and reply to each comment on
+the review site (typically by saying "Done" if you agree with the request
+and have made the change in your code).
+
+After making and committing changes in response to review comments, you can
+upload a new patchset for the review by simply running `git review` again.
+The script will query you for a summary of the new patchset.  This can be
+passed directly via the `-s` flag:
+
+```
+git review -s "Addressed reviewer concerns"
+```
+
+This will add a new patchset to the same review page and again send email
+to the reviewer and mailing list.
+
+### LGTM
+
+The process continues until you receive a "LGTM" ("Looks Good To Me")
+comment from the reviewer.  At this point, merge your code with any
+upstream changes, make any additional requested changes, re-run the test
+suite one last time, and then commit the changes with:
+
+```
+git dcommit
+```
+
+The `git dcommit` command will edit the review page with your final
+patchset and a link to the commit in the central repository, as well as
+remove the bookkeeping about which review the current branch is associated
+with.  Thus, the next time you run `git review`, a brand-new review page
+will be created.
+
+## Review Sizes
+
+See [Commit Criteria](Commit-Criteria) for discussion of breaking large diffs into incremental pieces, and for size guidelines for new committers.  See also [additional discussion below](CodeReviews#Review_Etiquette).
+
+## Review Etiquette
+
+With an open-source project like this where each contributor has a day job
+with other priorities, code reviews should be expected to take a day or two, and longer if the change is lengthy.  However, if the
+reviewer expects to not have time to complete the review within 2 days he
+or she should notify the author up front to give a chance to switch to a
+different reviewer.
+
+If too many bugs or major issues were identified by a reviewer, a second
+review by that same reviewer is required before committing.  We do not
+require iterating to a fixed point (i.e., zero review comments) due to
+diminishing returns in each iteration, but we do require iterating until the reviewer marks the diff as "LGTM" (or "Looks Good To Me") with perhaps a few minor comments or suggestions left.
+
+Reviews should be kept to a moderate size for more focused responses and more isolated commits.  Large projects should be split into separate logical pieces for review.  Review diffs larger than about 1500 lines should be avoided.
+
+For larger or complex changes, multiple code reviews should be obtained from
+separate reviewers.  Suggestions from the previous review should be
+addressed before requesting the next review.  Work-in-progress reviews are
+recommended, both to keep other developers apprised of ongoing development
+and to catch contentious issues or design errors early in development.
+When reviewing a work-in-progress change, it is acceptable to have pieces
+missing or not fully implemented: the goal is to evaluate the design and
+the initial work.
