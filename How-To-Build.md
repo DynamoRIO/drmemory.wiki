@@ -21,7 +21,7 @@ Both tools use the [DynamoRIO dynamic instrumentation tool platform](http://dyna
 
 You'll need to install a compiler, the Debugging Tools for Windows, CMake, and a few other tools in order to build Dr. Memory
 on Windows.  Since Dr. Memory also builds DynamoRIO, you can follow the
-[setup instructions for DynamoRIO](http://code.google.com/p/dynamorio/wiki/HowToBuild).  We summarize what is needed here for the specific DynamoRIO build built by Dr. Memory.
+[setup instructions for DynamoRIO](https://github.com/DynamoRIO/dynamorio/wiki/How-To-Build).  We summarize what is needed here for the specific DynamoRIO build built by Dr. Memory.
 
 ## Compiler
 
@@ -290,7 +290,7 @@ dependence checking on this type of modification.  As an example:
 Ninja is a new build system that provides a much better build experience
 from the command line.  We highly recommend using it on Windows.  Follow
 the
-[DynamoRIO instructions for using Ninja](http://code.google.com/p/dynamorio/wiki/HowToBuild#Using_Ninja_For_Better_Error_Messages,_Faster_Builds,_and_Proper).
+[DynamoRIO instructions for using Ninja](https://github.com/DynamoRIO/dynamorio/wiki/How-To-Build#using-ninja-for-better-error-messages-faster-builds-and-proper-incremental-builds).
 
 ## Using MSBuild For Better Error Messages And Faster Builds
 
@@ -335,11 +335,11 @@ function build {
 
 ## Using Unix Makefiles On Windows For Parallel Builds
 
-See the [parallel build instructions for DynamoRIO](http://code.google.com/p/dynamorio/wiki/HowToBuild).
+See the [parallel build instructions for DynamoRIO](https://github.com/DynamoRIO/dynamorio/wiki/How-To-Build#using-unix-makefiles-on-windows-for-parallel-builds).
 
 ## Building the Qt Dr. Heapstat visualizer
 
-See the [Qt DrGUI extension build instructions for DynamoRIO](http://code.google.com/p/dynamorio/wiki/HowToBuild).
+See the [Qt DrGUI extension build instructions for DynamoRIO](https://github.com/DynamoRIO/dynamorio/wiki/How-To-Build#building-the-qt-drgui-extension).
 
 ----------------
 
