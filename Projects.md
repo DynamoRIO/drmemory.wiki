@@ -30,12 +30,12 @@ The final step involves enabling a Dr. Memory-reported error to break into the d
 **Prerequisites**: The Visual Studio plugin will require C++ programming.  Converting the internal tool state to the presented debugger state will require C programming and x86/amd64 knowledge.
 
 See also:
- - [issue 800](http://code.google.com/p/drmemory/issues/detail?id=800)
- - [issue 1009](http://code.google.com/p/drmemory/issues/detail?id=1009)
- - [issue 600](http://code.google.com/p/drmemory/issues/detail?id=600)
- - [issue 532](http://code.google.com/p/dynamorio/issues/detail?id=532)
- - [issue 559](http://code.google.com/p/dynamorio/issues/detail?id=559)
- - [Advanced debugging tools](Projects#Advanced_debugging_tools)
+ - [issue 800](https://github.com/DynamoRIO/drmemory/issues/800)
+ - [issue 1009](https://github.com/DynamoRIO/drmemory/issues/1009)
+ - [issue 600](https://github.com/DynamoRIO/drmemory/issues/600)
+ - [issue 532](https://github.com/DynamoRIO/dynamorio/issues/532)
+ - [issue 559](https://github.com/DynamoRIO/dynamorio/issues/559)
+ - [Advanced debugging tools](Projects#advanced-debugging-tools)
 
 Similar work could be done for gdb or any other debugger.
 
@@ -48,8 +48,8 @@ This project involves building a graphical interface for launching Dr. Memory (o
 **Prerequisites**: This project could be written entirely in C++ if desired and is one of the most high-level projects on the list, requiring the least low-level or architecture-specific knowledge.  It could build on MFC or any desired graphical application framework.
 
 See also:
- - [issue 1128](http://code.google.com/p/drmemory/issues/detail?id=1128)
- - [issue 1150](http://code.google.com/p/drmemory/issues/detail?id=1150)
+ - [issue 1128](https://github.com/DynamoRIO/drmemory/issues/1128)
+ - [issue 1150](https://github.com/DynamoRIO/drmemory/issues/1150)
 
 ## Dr. Heapstat
 
@@ -81,7 +81,7 @@ application not being monitored by Dr. Memory
 **Prerequisites**: C programming and x86/amd64 knowledge.
 
 See also:
- - [issue 978](http://code.google.com/p/dynamorio/issues/detail?id=978)
+ - [issue 978](https://github.com/DynamoRIO/dynamorio/issues/978)
 
 ## Port Dr. Memory to MacOS
 
@@ -93,7 +93,7 @@ to MacOS.
 **Prerequisites**: C programming and MacOS or general UNIX operating system-level knowledge.
 
 See also:
- - [issue 58](http://code.google.com/p/dynamorio/issues/detail?id=58)
+ - [issue 58](https://github.com/DynamoRIO/dynamorio/issues/58)
 
 ## Port Dr. Memory to ARM
 
@@ -111,7 +111,7 @@ to optionally track extra information on the origins of these bugs.
 **Prerequisites**: C programming and x86/amd64 assembly knowledge.
 
 See also:
- - [issue 170](http://code.google.com/p/drmemory/issues/detail?id=170)
+ - [issue 170](https://github.com/DynamoRIO/drmemory/issues/170)
 
 ## Extend Dr. Memory's Windows system call database
 
@@ -121,12 +121,12 @@ Dr. Memory's error reports.
 **Prerequisites**: Program analysis and reverse engineering skills; Windows operating system knowledge.
 
 See also:
- - [issue 98](http://code.google.com/p/drmemory/issues/detail?id=98)
- - [issue 424](http://code.google.com/p/drmemory/issues/detail?id=424)
- - [issue 437](http://code.google.com/p/drmemory/issues/detail?id=437)
- - [issue 1093](http://code.google.com/p/drmemory/issues/detail?id=1093)
- - [issue 1094](http://code.google.com/p/drmemory/issues/detail?id=1094)
- - [issue 1095](http://code.google.com/p/drmemory/issues/detail?id=1095)
+ - [issue 98](https://github.com/DynamoRIO/drmemory/issues/98)
+ - [issue 424](https://github.com/DynamoRIO/drmemory/issues/424)
+ - [issue 437](https://github.com/DynamoRIO/drmemory/issues/437)
+ - [issue 1093](https://github.com/DynamoRIO/drmemory/issues/1093)
+ - [issue 1094](https://github.com/DynamoRIO/drmemory/issues/1094)
+ - [issue 1095](https://github.com/DynamoRIO/drmemory/issues/1095)
 
 ## Analyze and eliminate Windows leak false positives
 
@@ -142,9 +142,9 @@ Dr. Memory's error reports.
 **Prerequisites**: Linux operating system knowledge.
 
 See also:
- - [issue 92](http://code.google.com/p/drmemory/issues/detail?id=92)
- - [issue 1019](http://code.google.com/p/drmemory/issues/detail?id=1019)
- - [issue 1106](http://code.google.com/p/drmemory/issues/detail?id=1106)
+ - [issue 92](https://github.com/DynamoRIO/drmemory/issues/92)
+ - [issue 1019](https://github.com/DynamoRIO/drmemory/issues/1019)
+ - [issue 1106](https://github.com/DynamoRIO/drmemory/issues/1106)
 
 ## Add post-processing and multi-run-aggregation features to Dr. Memory
 
@@ -154,8 +154,8 @@ from prior runs under Dr. Memory.
 **Prerequisites**: C programming.
 
 See also:
- - [issue 446](http://code.google.com/p/drmemory/issues/detail?id=446)
- - [issue 614](http://code.google.com/p/drmemory/issues/detail?id=614)
+ - [issue 446](https://github.com/DynamoRIO/drmemory/issues/446)
+ - [issue 614](https://github.com/DynamoRIO/drmemory/issues/614)
 
 ## Attach/detach on Linux or Windows
 
@@ -166,10 +166,10 @@ repeated start/stop testing of large applications.
 **Prerequisites**: C programming, either Linux or Windows operating system knowledge, and x86/amd64 assembly knowledge.
 
 See also:
- - [issue 37](http://code.google.com/p/dynamorio/issues/detail?id=37)
- - [issue 38](http://code.google.com/p/dynamorio/issues/detail?id=38)
- - [issue 95](http://code.google.com/p/dynamorio/issues/detail?id=95)
- - [issue 725](http://code.google.com/p/dynamorio/issues/detail?id=95)
+ - [issue 37](https://github.com/DynamoRIO/dynamorio/issues/37)
+ - [issue 38](https://github.com/DynamoRIO/dynamorio/issues/38)
+ - [issue 95](https://github.com/DynamoRIO/dynamorio/issues/95)
+ - [issue 725](https://github.com/DynamoRIO/dynamorio/issues/95)
 
 ## First-instruction injection
 
@@ -181,7 +181,7 @@ aspects of Dr. Memory.
 **Prerequisites**: C programming, either Linux or Windows operating system knowledge, and x86/amd64 assembly knowledge.
 
 See also:
- - http://code.google.com/p/dynamorio/issues/detail?id=234 [issue 23](https://github.com/DynamoRIO/drmemory/issues#issue/23)4]
+ - [issue 234](https://github.com/DynamoRIO/dynamorio/issues/234)
 
 ## Cross-architecture process following
 
@@ -191,7 +191,7 @@ bitwidth (32 vs 64) from the parent process.
 **Prerequisites**: C programming, Windows operating system knowledge, and x86/amd64 assembly knowledge.
 
 See also:
- - [issue 49](http://code.google.com/p/dynamorio/issues/detail?id=49)
+ - [issue 49](https://github.com/DynamoRIO/dynamorio/issues/49)
 
 ## Annotation infrastructure
 
@@ -200,10 +200,10 @@ Annotations in the application would provide many benefits to Dr. Memory.
 **Prerequisites**: C programming.
 
 See also:
- - [issue 283](http://code.google.com/p/drmemory/issues/detail?id=283)
- - [issue 41](http://code.google.com/p/drmemory/issues/detail?id=41)
- - [issue 572](http://code.google.com/p/drmemory/issues/detail?id=572)
- - [issue 573](http://code.google.com/p/drmemory/issues/detail?id=573)
+ - [issue 283](https://github.com/DynamoRIO/drmemory/issues/283)
+ - [issue 41](https://github.com/DynamoRIO/drmemory/issues/41)
+ - [issue 572](https://github.com/DynamoRIO/drmemory/issues/572)
+ - [issue 573](https://github.com/DynamoRIO/drmemory/issues/573)
 
 ## Persistent cache
 
@@ -214,9 +214,9 @@ area but it is not complete.
 **Prerequisites**: C programming, x86/amd64 knowledge.
 
 See also:
- - [issue 769](http://code.google.com/p/drmemory/issues/detail?id=769)
- - [issue 867](http://code.google.com/p/drmemory/issues/detail?id=867)
- - [issue 40](http://code.google.com/p/dynamorio/issues/detail?id=40)
+ - [issue 769](https://github.com/DynamoRIO/drmemory/issues/769)
+ - [issue 867](https://github.com/DynamoRIO/drmemory/issues/867)
+ - [issue 40](https://github.com/DynamoRIO/dynamorio/issues/40)
 
 ## System call tracing tool
 
@@ -235,8 +235,8 @@ DynamoRIO-based tools.
 **Prerequisites**: C programming, computer architecture knowledge.
 
 See also:
- - [issue 140](http://code.google.com/p/dynamorio/issues/detail?id=140)
- - http://code.google.com/p/dynamorio/wiki/HowToProfile
+ - [issue 140](https://github.com/DynamoRIO/dynamorio/issues/140)
+ - https://github.com/DynamoRIO/dynamorio/wiki/How-To-Profile
 
 ## Better cache consistency handling
 
@@ -246,7 +246,7 @@ handle.  We would like to improve our cache consistency handling by using a dual
 **Prerequisites**: C programming, x86/amd64 knowledge.
 
 See also:
- - [issue 1114](http://code.google.com/p/dynamorio/issues/detail?id=1114)
+ - [issue 1114](https://github.com/DynamoRIO/dynamorio/issues/1114)
 
 ## Run 32-bit applications in 64-bit mode to improve Dr. Memory performance
 
@@ -271,7 +271,7 @@ We would start with Dr. Memory’s pattern mode, as that does support 64-bit app
 **Prerequisites**: C programming, x86/amd64 knowledge.
 
 See also:
- - [issue 751](http://code.google.com/p/dynamorio/issues/detail?id=751)
+ - [issue 751](https://github.com/DynamoRIO/dynamorio/issues/751)
 
 ## Dynamic register stealing and coordination framework
 
@@ -281,7 +281,7 @@ register usage coordination for multi-component dynamic tools.
 **Prerequisites**: C programming, x86/amd64 knowledge, ideally experience with a compiler framework such as gcc or LLVM.
 
 See also:
- - [issue 511](http://code.google.com/p/dynamorio/issues/detail?id=511)
+ - [issue 511](https://github.com/DynamoRIO/dynamorio/issues/511)
 
 ## Add a buffer filling API to DynamoRIO
 
@@ -291,7 +291,7 @@ The design could be based on the
 **Prerequisites**: C programming, x86/amd64 knowledge.
 
 See also:
- - [issue 513](http://code.google.com/p/dynamorio/issues/detail?id=513)
+ - [issue 513](https://github.com/DynamoRIO/dynamorio/issues/513)
 
 ## Advanced debugging tools
 
@@ -300,8 +300,8 @@ This project involves extending existing debuggers with dynamic instrumentation 
 First, we would implement a communication and extension protocol for the chosen debugger: gdb's remote stub API, or a Visual Studio plugin (see also
 [the Dr. Memory debugger integration project](Projects#Dr._Memory_debugger_integration) above).
 
-Second, we would implement state translation to present the application state rather than the software code cache state used by DynamoRIO to implement dynamic instrumentation.  (See also [issue 532](http://code.google.com/p/dynamorio/issues/detail?id=532) and
-[issue 559](http://code.google.com/p/dynamorio/issues/detail?id=559)).
+Second, we would implement state translation to present the application state rather than the software code cache state used by DynamoRIO to implement dynamic instrumentation.  (See also [issue 532](https://github.com/DynamoRIO/dynamorio/issues/532) and
+[issue 559](https://github.com/DynamoRIO/dynamorio/issues/559)).
 
 Finally, once we have a baseline debugger integration to build off of, a wide variety of debugger improvements can be implemented using the power of dynamic instrumentation:
 
@@ -328,7 +328,7 @@ insert probes/callouts/hooks at certain points during execution
 **Prerequisites**: C programming, x86/amd64 knowledge.
 
 See also:
- - [issue 1281](http://code.google.com/p/dynamorio/issues/detail?id=1281)
+ - [issue 1281](https://github.com/DynamoRIO/dynamorio/issues/1281)
 
 ## Add DynamoRIO IPC support
 
@@ -340,7 +340,7 @@ manner.
 **Prerequisites**: C programming, either Linux or Windows operating system knowledge, x86/amd64 knowledge.
 
 See also:
- - [issue 498](http://code.google.com/p/dynamorio/issues/detail?id=498)
+ - [issue 498](https://github.com/DynamoRIO/dynamorio/issues/498)
 
 ## DynamoRIO performance optimizations
 
@@ -350,9 +350,9 @@ DynamoRIO's performance.
 **Prerequisites**: C programming, x86/amd64 knowledge.
 
 See also:
- - [issue 31](http://code.google.com/p/dynamorio/issues/detail?id=31)
- - [issue 32](http://code.google.com/p/dynamorio/issues/detail?id=32)
- - [issue 33](http://code.google.com/p/dynamorio/issues/detail?id=33)
+ - [issue 31](https://github.com/DynamoRIO/dynamorio/issues/31)
+ - [issue 32](https://github.com/DynamoRIO/dynamorio/issues/32)
+ - [issue 33](https://github.com/DynamoRIO/dynamorio/issues/33)
 
 ## Create a new tool
 
