@@ -33,7 +33,7 @@ Note: @0:00:00.344 in thread 3224
 
 Next, be sure to use doxygen >= 1.8.1 for high-quality documentation.  On Windows, use a non-Cygwin build (I use ftp://ftp.stack.nl/pub/users/dimitri/doxygen-1.8.1.1.windows.bin.zip, with doxygen.exe placed in /usr/local/bin: see [DR issue 815](https://github.com/DynamoRIO/dynamorio/issues/815)).
 
-On Windows, ensure you have NSIS installed with large string support so that the installer will be properly built.  Configure status lines will indicate this. See [the build instructions](HowToBuild#other-tools) for more information.
+On Windows, ensure you have NSIS installed with large string support so that the installer will be properly built.  Configure status lines will indicate this. See [the build instructions](How-To-Build#other-tools) for more information.
 
 Finally, build the Windows package with Visual Studio 2008 so that it will run on Windows 2000 (see [DR issue 1029](https://github.com/DynamoRIO/dynamorio/issues/1029)).  If 2008 is not the latest installed on your machine, pass `generator=Visual\ Studio\ 9\ 2008` to package.cmake, or if using Ninja, just be sure to have the 2008 environment variables set up.
 
