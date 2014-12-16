@@ -1,6 +1,6 @@
 # Debugging Dr. Memory.
 
-For general information about debugging DynamoRIO, please see [its docs](http://code.google.com/p/dynamorio/wiki/Debugging).
+For general information about debugging DynamoRIO, please see [its docs](https://github.com/DynamoRIO/dynamorio/wiki/Debugging).
 This page contains a couple of how-tos with Dr. Memory specifics.
 **TODO** maybe this should be joined to the DR docs as "debugging the DR tools?"
 
