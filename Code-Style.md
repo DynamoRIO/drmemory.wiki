@@ -2,4 +2,4 @@
 
 # Coding Style Conventions
 
-We are following the [DynamoRIO Coding Style Conventions](http://code.google.com/p/dynamorio/wiki/CodeStyle)
+We are following the [DynamoRIO Coding Style Conventions](https://github.com/DynamoRIO/dynamorio/wiki/Code-Style)
