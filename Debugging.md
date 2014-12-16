@@ -49,7 +49,7 @@ If the problem persists with all of the above options to Dr. Memory, try running
 dynamorio/bin32/drrun -- <application and args>
 ```
 
-Alternatively, download [http://code.google.com/p/dynamorio/downloads/list/ the latest standalone DynamoRIO](http://build.chromium.org/p/client.drmemory/builds/].). 
+Alternatively, download [the latest standalone DynamoRIO](http://build.chromium.org/p/client.dynamorio/builds/). 
 
 # Windows
 
