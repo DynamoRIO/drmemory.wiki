@@ -298,7 +298,7 @@ See also:
 This project involves extending existing debuggers with dynamic instrumentation to support novel capabilities in a performant manner.
 
 First, we would implement a communication and extension protocol for the chosen debugger: gdb's remote stub API, or a Visual Studio plugin (see also
-[the Dr. Memory debugger integration project](Projects#Dr._Memory_debugger_integration) above).
+[the Dr. Memory debugger integration project](Projects#dr-memory-debugger-integration) above).
 
 Second, we would implement state translation to present the application state rather than the software code cache state used by DynamoRIO to implement dynamic instrumentation.  (See also [issue 532](https://github.com/DynamoRIO/dynamorio/issues/532) and
 [issue 559](https://github.com/DynamoRIO/dynamorio/issues/559)).
@@ -316,7 +316,7 @@ Finally, once we have a baseline debugger integration to build off of, a wide va
 
 See also:
 
- - [Dr. Memory debugger integration](Projects#Dr._Memory_debugger_integration)
+ - [Dr. Memory debugger integration](Projects#dr-memory-debugger-integration)
  - Academic paper: ["How to do a million watchpoints: Eﬃcient Debugging using Dynamic Instrumentation"](http://dynamorio.org/pubs/zhao-million-watchpoints-CC08.pdf)
  - Academic paper: ["PinADX: an interface for customizable debugging with dynamic instrumentation"](http://dl.acm.org/citation.cfm?id=2259032)
 
