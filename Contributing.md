@@ -14,6 +14,6 @@ Some pointers to get started once you've signed the Contributor License Agreemen
 
   - Check out and work on the code following our [Workflow](Workflow)
   - Follow our coding style conventions: [Code Style](Code-Style)
-  - Build and run the tests to test new code and ensure it works before submitting as a patch: CodeReviews, TestSuite
-  - Submit patches to our online review system and cc the developer email list: CodeReviews
+  - Build and run the tests to test new code and ensure it works before submitting as a patch: [Code Reviews](Code-Reviews), [Test Suite](Test-Suite)
+  - Submit patches to our online review system and cc the developer email list: [Code Reviews](Code-Reviews)
   - The [DynamoRIO guidelines](https://github.com/DynamoRIO/dynamorio/wiki/Commit-Criteria) regarding staging large commits and how to write commit messages apply as well
