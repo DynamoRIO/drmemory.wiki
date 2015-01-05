@@ -12,6 +12,6 @@ The latest versions can be directly accessed here:
 
   - [Dr. Memory for Linux](https://bintray.com/bruening/DrMemory/DrMemory-Linux/view) ([DrMemory-Linux-1.8.0-8.tar.gz](http://dl.bintray.com/bruening/DrMemory/DrMemory-Linux-1.8.0-8.tar.gz))
 
-  - [Dr. Memory for Mac](https://bintray.com/bruening/DrMemory/DrMemory-MacOS/view) ([DrMemory-MacOS-1.8.0-8.tar.gz](http://dl.bintray.com/bruening/DrMemory/DrMemory-MacOS-1.8.0-8.tar.gz))
+  - [Dr. Memory for Mac](https://bintray.com/bruening/DrMemory/DrMemory-MacOS/view) ([DrMemory-MacOS-1.8.1-0.tar.gz](https://bintray.com/artifact/download/bruening/DrMemory/DrMemory-MacOS-1.8.1-0.tar.gz))
 
   - [Dr. Memory source code](https://bintray.com/bruening/DrMemory/DrMemory-Source/view) ([DrMemory-1.8.0-8-Source.tar.gz](http://dl.bintray.com/bruening/DrMemory/DrMemory-1.8.0-8-Source.tar.gz))
