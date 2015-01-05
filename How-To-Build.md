@@ -1,10 +1,10 @@
-# Instructions for building Dr. Memory
-
-<!-- No auto-Table of Contents support! -->
-
 # Pre-Built Packages
 
 If you don't need to modify Dr. Memory and just want a build more recent than the last official release, you can get packages built after every commit from: http://build.chromium.org/p/client.drmemory/builds/
+
+# GitHub Zip Download Not Supported
+
+We do not support building from the "Download Zip" GitHub feature, as it A) fails to support submodules and B) thwarts our patchlevel setting mechanism (xref https://github.com/DynamoRIO/dynamorio/issues/1565).
 
 # Components
 
