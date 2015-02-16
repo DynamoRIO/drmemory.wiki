@@ -6,7 +6,8 @@ This page contains a couple of how-tos with Dr. Memory specifics.
 
 # General Tips
 
-Try the very latest version of Dr. Memory to see if any problem you are hitting has already been resolved.  Per-version builds are available as self-extracting archives from [Use the Dr. Memory debug build by passing this flag to the front-end:
+Try the very latest version of Dr. Memory to see if any problem you are hitting has already been resolved.  Per-version builds are available as self-extracting archives from [here](http://build.chromium.org/p/client.drmemory/builds/).
+Use the Dr. Memory debug build by passing this flag to the front-end:
 ```
 -debug
 ```
