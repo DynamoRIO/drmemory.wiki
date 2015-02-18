@@ -4,7 +4,13 @@ Dr. Memory packages are hosted on [Bintray](https://bintray.com/bruening/DrMemor
 
 ## Direct Download Links
 
-The latest versions can be directly accessed here:
+Release Candidate 1 of the new 1.8.1 release for Windows can be directly accessed here:
+
+  - [Dr. Memory installer for Windows](https://bintray.com/bruening/DrMemory/DrMemory-Windows-installer/view) ([DrMemory-Windows-1.8.1-RC1.exe](http://dl.bintray.com/bruening/DrMemory/DrMemory-Windows-1.8.1-RC1.exe))
+
+  - [Dr. Memory zip file for portable/local installation on Windows](https://bintray.com/bruening/DrMemory/DrMemory-Windows-portable/view) ([DrMemory-Windows-1.8.1-RC1.zip](http://dl.bintray.com/bruening/DrMemory/DrMemory-Windows-1.8.1-RC1.zip))
+
+Links to the prior 1.8.0 release and the latest releases for other platforms:
 
   - [Dr. Memory installer for Windows](https://bintray.com/bruening/DrMemory/DrMemory-Windows-installer/view) ([DrMemory-Windows-1.8.0-8.exe](http://dl.bintray.com/bruening/DrMemory/DrMemory-Windows-1.8.0-8.exe))
 
