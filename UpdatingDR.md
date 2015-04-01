@@ -2,7 +2,7 @@
 
 # DynamoRIO Inside Dr. Memory
 
-DynamoRIO is included inside the Dr. Memory source tree as a git submodule.  We support both building that embedded DR along with pointing to an already-built separate DR export tree.
+DynamoRIO is included inside the Dr. Memory source tree as a [git submodule](http://git-scm.com/docs/git-submodule).  We support both building that embedded DR along with pointing to an already-built separate DR export tree.
 
 For information on ensuring that submodules are updated properly when
 pulling, see [Workflow](Workflow).
