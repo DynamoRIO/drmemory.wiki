@@ -10,7 +10,7 @@ Release Candidate 1 of the new 1.9.0 release is available:
 
   - [Dr. Memory zip file for portable/local installation on Windows (DrMemory-Windows-1.9.0-RC1.zip)](https://github.com/DynamoRIO/drmemory/releases/download/release_1.9.0_rc1/DrMemory-Windows-1.9.0-RC1.zip)
 
-  - [Dr. Memory for Linux (DrMemory-Linux-1.9.0-RC1.tar.gz)](https://github.com/DynamoRIO/drmemory/releases/download/release_1.9.0_rc1/DrMemory-Linux-1.9.0-RC1.tar.gz)
+  - [Dr. Memory for Linux (DrMemory-Linux-1.9.0-RC1B.tar.gz)](https://github.com/DynamoRIO/drmemory/releases/download/release_1.9.0_rc1/DrMemory-Linux-1.9.0-RC1B.tar.gz)
 
   - [Dr. Memory for Mac (DrMemory-MacOS-1.9.0-RC1.tar.gz)](https://github.com/DynamoRIO/drmemory/releases/download/release_1.9.0_rc1/DrMemory-MacOS-1.9.0-RC1.tar.gz)
 
