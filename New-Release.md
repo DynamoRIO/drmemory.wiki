@@ -33,29 +33,33 @@ Note: @0:00:00.344 in thread 3224
 
 Next, be sure to use doxygen >= 1.8.1 for high-quality documentation.  On Windows, use a non-Cygwin build (I use ftp://ftp.stack.nl/pub/users/dimitri/doxygen-1.8.1.1.windows.bin.zip, with doxygen.exe placed in /usr/local/bin: see [DR issue 815](https://github.com/DynamoRIO/dynamorio/issues/815)).
 
-On Windows, ensure you have NSIS installed with large string support so that the installer will be properly built.  Configure status lines will indicate this. See [the build instructions](How-To-Build#other-tools) for more information.
+On Windows, we prefer our WIX-based MSI installer over the older NSIS installer.  Ensure you have at least CMake 3.3.0, WIX is installed, and WIX's `candle.exe` is on your PATH.  The configure status lines should then indicate the selection of WIX instead of NSIS for the installer build.
 
-Finally, build the Windows package with Visual Studio 2008 so that it will run on Windows 2000 (see [DR issue 1029](https://github.com/DynamoRIO/dynamorio/issues/1029)).  If 2008 is not the latest installed on your machine, pass `generator=Visual\ Studio\ 9\ 2008` to package.cmake, or if using Ninja, just be sure to have the 2008 environment variables set up.
+To instead build an NSIS-based installer, ensure you have NSIS installed with large string support so that the installer will be properly built.  Configure status lines will indicate this. See [the build instructions](How-To-Build#other-tools) for more information.
 
 # Building Candidate Packages
 
-Build using package.cmake.  On Windows:
+Build using package.cmake, and ensure your drmemory_package sources are up to date.  On Windows:
 
 ```
-cd ~/drmemory/withwiki
-svn update
 cd ~/drmemory/build_package/
-compilerVS2008_32
-ctest -V -S d:/drmemory_package/package.cmake,drmem_only\;build=1\;cacheappend=TOOL_VERSION_NUMBER:STRING=1.6.0\;use_ninja
+compilerVS2010_32
+ctest -V -S ctest -VV -S d:/drmemory_package/package.cmake,drmem_only\;build=4\;cacheappend=TOOL_VERSION_NUMBER:STRING=1.9.0\;cacheappend=DRMF_VERSION:STRING=1.0.0\;use_ninja\;cpackappend=set\(CPACK_PACKAGE_FILE_NAME\ DrMemory-Windows-1.9.0-4\)
+chmod ugo+rx *.msi
 ```
 
 On Linux:
 
 ```
-cd /work/drmemory/withwiki
-svn update
 cd /work/drmemory/build_package/
-ctest -V -S /work/drmemory_package/package.cmake,drmem_only\;build=1\;cacheappend=TOOL_VERSION_NUMBER:STRING=1.6.0
+ctest -V -S /work/drmemory_package/package.cmake,drmem_only\;build=4\;cacheappend=TOOL_VERSION_NUMBER:STRING=1.9.0\;cacheappend=DRMF_VERSION:STRING=1.0.0\;cpackappend=set\(CPACK_PACKAGE_FILE_NAME\ DrMemory-Linux-1.9.0-4\)
+```
+
+On MacOS:
+
+```
+cd ~/drmemory/build_package
+ctest -V -S /drmemory_package/package.cmake,drmem_only\;32_only\;build=4\;cacheappend=TOOL_VERSION_NUMBER:STRING=1.9.0\;cacheappend=DRMF_VERSION:STRING=1.0.0\;cpackappend=set\(CPACK_PACKAGE_FILE_NAME\ DrMemory-MacOS-1.9.0-4\)
 ```
 
 Increment the build number for each RC.
@@ -64,36 +68,30 @@ Increment the build number for each RC.
 
 Minimal tests on each platform include:
 
- - Installing from the NSIS installer
- - Verifying that all of the Start Menu links work properly
- - Dragging calc.exe onto the Dr. Memory desktop icon
- - Installing from the zip file
- - Running something like tests/free.exe from the cygwin and cmd command line
- - Installing as a Visual Studio External Tool and running on a sample project with bugs.  Try to test this with as many versions of Visual Studio ({2005, 2008, 2010, 2012} x {Professional, Express}) as possible.
+- Installing from the .msi installer
+- Verifying that all of the Start Menu links work properly
+- Verifying that Dr. Memory is added to the user's path
+- Dragging calc.exe onto the Dr. Memory desktop icon (on Win10, drag notepad instead as calc is launched via service)
+- Installing from the zip file
+- Running something like tests/free.exe from the cygwin and cmd command line
+- Ensure installer set up as a Visual Studio External Tool.  Try running on a sample project that contains bugs.  Try to test this with as many versions of Visual Studio ({2005, 2008, 2010, 2012, 2013} x {Professional, Express}) as possible.
+- Run drstrace: `drstrace -- calc` and look at the log file
+- Run symquery: `symquery -e free.exe -s main`
 
-# Upload Packages
+# Tag and Post
 
-I use googlecode_upload.py rather than manually through a browser.
-
-Include a source package, as some Linux distributions require it when packaging up Dr. Memory for their distros.
-
-For example:
-```
-googlecode_upload.py -s "Dr. Memory zip file (for portable/local installation) for Windows" -p drmemory -u <your-username> -l Featured,Type-Archive,OpSys-Windows /work/drmemory/releases/DrMemory-Windows-1.6.0-2.zip
-googlecode_upload.py -s "Dr. Memory installer for Windows" -p drmemory -u <your-username> -l Featured,Type-Installer,OpSys-Windows /work/drmemory/releases/DrMemory-Windows-1.6.0-2.exe
-googlecode_upload.py -s "Dr. Memory for Linux" -p drmemory -u bruening@google.com -l Featured,Type-Archive,OpSys-Linux /work/drmemory/releases/DrMemory-Linux-1.6.0-2.tar.gz
-googlecode_upload.py -s "Dr. Memory source code" -p drmemory -u bruening@google.com -l Type-Archive,Type-Source /work/drmemory/releases/DrMemory-1.6.0-2-Source.tar.gz
-```
-
-Then I mark the prior releases as no longer "Featured".
-
-Record somewhere which compiler version was used to build the package on Linux.
-
-Update the subversion tag:
+Tag the release point:
 
 ```
-svn copy -r 1538 https://drmemory.googlecode.com/svn/trunk https://drmemory.googlecode.com/svn/tags/release_1.6.0 -m "release of version 1.6.0"
+git tag release_1.9.0 09e3d62
+git push origin --tags
 ```
+
+Then make a new release on github at https://github.com/DynamoRIO/drmemory/releases.  Point at the precise changelist version in the online source viewer (look at prior releases for examples).
+
+Update Downloads.wiki.
+
+Then commit to the top-level CMakeLists.txt (yes, *after* the tag) to update the line that sets `VERSION_NUMBER_DEFAULT`, potentially the lines that set `DynamoRIO_VERSION_REQUIRED` and `DRMF_VERSION_DEFAULT`, and the release changelist.
 
 # Update Documentation
 
