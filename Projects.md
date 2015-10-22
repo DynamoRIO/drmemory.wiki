@@ -6,7 +6,7 @@
 
 See our [student project list](http://drmemory.org/projects.html), targeted toward potential [Google Summer of Code](http://www.google-melange.com/gsoc/homepage/google/gsoc2013) students.
 
-# General Prerequisites for Contributors =
+# General Prerequisites for Contributors
 
 Dr. Memory and its underlying engine, DynamoRIO, are written in C.  Knowledge of C programming is required for all of the projects listed here.  Some projects that involve external pieces of software, such as a Visual Studio plugin, may additionally require C++ programming.
 
