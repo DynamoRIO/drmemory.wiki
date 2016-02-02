@@ -343,6 +343,67 @@ See the [Qt DrGUI extension build instructions for DynamoRIO](https://github.com
 
 ----------------
 
+## Cross-Compiling for ARM on Linux
+
+Install the cross compiler for the `gnueabihf` target:
+
+```
+$ sudo apt-get install gcc-arm-linux-gnueabihf binutils-arm-linux-gnueabihf g++-arm-linux-gnueabihf
+```
+
+Check out the sources as normal, and point at our toolchain CMake file:
+
+```
+$ git clone https://github.com/DynamoRIO/drmemory.git
+$ cd drmemory
+$ git submodule update --init
+$ cd ..
+$ mkdir build_arm
+$ cd build_arm
+$ cmake -DCMAKE_TOOLCHAIN_FILE=../drmemory/dynamorio/make/toolchain-arm32.cmake ../drmemory
+$ make -j
+```
+
+----------------
+
+## Cross-Compiling for ARM Android
+
+Install the Android NDK and configure it for the androideabi standalone toolchain.  Something like this:
+
+```
+/myndkpath/android-ndk-r10e/build/tools/make-standalone-toolchain.sh --arch=arm --platform=android-21 --install-dir=/mytooldir/android-ndk-21 --toolchain=arm-linux-androideabi-4.9
+```
+
+Switch from the gold linker to bfd:
+
+```
+ln -sf arm-linux-androideabi-ld.bfd /mytooldir/android-ndk-21/bin/arm-linux-androideabi-ld
+```
+
+You'll need a cmake version greater than 3.0.2 -- otherwise you'll see this error:
+
+```
+System is unknown to cmake, create:
+Platform/Android to use this system, please send your config file to ...
+```
+
+Now check out the sources as normal, and point at our toolchain CMake file.
+
+```
+$ git clone https://github.com/DynamoRIO/drmemory.git
+$ cd drmemory
+$ git submodule update --init
+$ cd ..
+$ mkdir build_android
+$ cd build_android
+$ cmake -DCMAKE_TOOLCHAIN_FILE=../drmemory/dynamorio/make/toolchain-android.cmake -DANDROID_TOOLCHAIN=/mytooldir/android-ndk-21 ../drmemory
+$ make -j
+```
+
+If your Android system does not have a writable `/data/local/tmp` directory, you will need to either set `DYNAMORIO_CONFIGDIR` to a writable location or always run from a writable current directory.
+
+----------------
+
 # Building a Release Package
 
 See NewRelease for information on procedures when releasing an official new
