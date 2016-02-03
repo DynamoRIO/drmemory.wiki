@@ -1,3 +1,13 @@
+# Source Code
+
+Please see [Workflow](Workflow) for details of how to check out and update the sources.  The summary is as follows:
+
+```
+$ git clone https://github.com/DynamoRIO/drmemory.git
+$ cd drmemory
+$ make/git/devsetup.sh
+```
+
 # Pre-Built Packages
 
 If you don't need to modify Dr. Memory and just want a build more recent than the last official release, you can get packages built after every commit from: http://build.chromium.org/p/client.drmemory/builds/
@@ -15,7 +25,7 @@ The Dr. Memory code base contains two tools:
 Which tool to build is determined by whether the TOOL_DR_HEAPSTAT CMake
 variable is enabled.
 
-Both tools use the [DynamoRIO dynamic instrumentation tool platform](http://dynamorio.org).  The sources for the version of DynamoRIO needed is included as an svn external in trunk/dynamorio.  By default, a Dr. Memory build also builds DynamoRIO from these embedded sources.  You can also point at a separate DynamoRIO build if you have built it or downloaded it separately, using the DynamoRIO_DIR CMake variable.
+Both tools use the [DynamoRIO dynamic instrumentation tool platform](http://dynamorio.org).  The sources for the version of DynamoRIO needed is included as a git submodule in the dynamorio/ subdirectory.  By default, a Dr. Memory build also builds DynamoRIO from these embedded sources.  You can also point at a separate DynamoRIO build if you have built it or downloaded it separately, using the DynamoRIO_DIR CMake variable.
 
 # Windows Setup
 
@@ -351,12 +361,12 @@ Install the cross compiler for the `gnueabihf` target:
 $ sudo apt-get install gcc-arm-linux-gnueabihf binutils-arm-linux-gnueabihf g++-arm-linux-gnueabihf
 ```
 
-Check out the sources as normal, and point at our toolchain CMake file:
+Check out the sources as normal (see [Workflow](Workflow)), and point at our toolchain CMake file:
 
 ```
 $ git clone https://github.com/DynamoRIO/drmemory.git
 $ cd drmemory
-$ git submodule update --init
+$ make/git/devsetup.sh
 $ cd ..
 $ mkdir build_arm
 $ cd build_arm
@@ -387,12 +397,12 @@ System is unknown to cmake, create:
 Platform/Android to use this system, please send your config file to ...
 ```
 
-Now check out the sources as normal, and point at our toolchain CMake file.
+Now check out the sources as normal (see [Workflow](Workflow)), and point at our toolchain CMake file.
 
 ```
 $ git clone https://github.com/DynamoRIO/drmemory.git
 $ cd drmemory
-$ git submodule update --init
+$ make/git/devsetup.sh
 $ cd ..
 $ mkdir build_android
 $ cd build_android
@@ -421,7 +431,7 @@ Dr. Memory package from the current sources:
 ```
   git clone https://github.com/DynamoRIO/drmemory.git
   cd drmemory
-  git submodule update --init
+  make/git/devsetup.sh
   cd ..
   mkdir build_package
   cd build_package
