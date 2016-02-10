@@ -10,7 +10,7 @@ $ make/git/devsetup.sh
 
 # Pre-Built Packages
 
-If you don't need to modify Dr. Memory and just want a build more recent than the last official release, you can get packages built after every commit from: http://build.chromium.org/p/client.drmemory/builds/
+If you don't need to modify Dr. Memory and just want a build more recent than the last official release, we provide [packages built after every commit](Latest-Build).
 
 # GitHub Zip Download Not Supported
 
