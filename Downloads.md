@@ -12,6 +12,10 @@ The [1.10 release](https://github.com/DynamoRIO/drmemory/releases/tag/release_1.
 
   - [Dr. Memory for Linux (DrMemory-Linux-1.10.0-2.tar.gz)](https://github.com/DynamoRIO/drmemory/releases/download/release_1.10.0/DrMemory-Linux-1.10.0-2.tar.gz)
 
+  - [Dr. Memory for Android/ARM (DrMemory-ARM-Android-EABI-1.10.0-2.tar.gz)](https://github.com/DynamoRIO/drmemory/releases/download/release_1.10.0/DrMemory-ARM-Android-EABI-1.10.0-2.tar.gz)
+
+  - [Dr. Memory for Linux/ARM (DrMemory-ARM-Linux-EABIHF-1.10.0-2.tar.gz)](https://github.com/DynamoRIO/drmemory/releases/download/release_1.10.0/DrMemory-ARM-Linux-EABIHF-1.10.0-2.tar.gz)
+
   - [Dr. Memory for Mac (DrMemory-MacOS-1.10.0-2.tar.gz)](https://github.com/DynamoRIO/drmemory/releases/download/release_1.10.0/DrMemory-MacOS-1.10.0-2.tar.gz)
 
   - [Dr. Memory source code (release_1.10.0.tar.gz)](https://github.com/DynamoRIO/drmemory/archive/release_1.10.0.tar.gz)
