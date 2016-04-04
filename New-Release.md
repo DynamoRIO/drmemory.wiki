@@ -44,7 +44,7 @@ Build using package.cmake, and ensure your drmemory_package sources are up to da
 ```
 cd ~/drmemory/build_package/
 compilerVS2010_32
-ctest -V -S ctest -VV -S d:/drmemory_package/package.cmake,drmem_only\;build=4\;cacheappend=TOOL_VERSION_NUMBER:STRING=1.9.0\;cacheappend=DRMF_VERSION:STRING=1.0.0\;use_ninja\;cpackappend=set\(CPACK_PACKAGE_FILE_NAME\ DrMemory-Windows-1.9.0-4\)
+ctest -V -S d:/drmemory_package/package.cmake,drmem_only\;build=4\;cacheappend=TOOL_VERSION_NUMBER:STRING=1.9.0\;cacheappend=DRMF_VERSION:STRING=1.0.0\;use_ninja\;cpackappend=set\(CPACK_PACKAGE_FILE_NAME\ DrMemory-Windows-1.9.0-4\)
 chmod ugo+rx *.msi
 ```
 
