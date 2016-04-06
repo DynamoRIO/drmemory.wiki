@@ -50,6 +50,12 @@ If the problem persists with all of the above options to Dr. Memory, try running
 dynamorio/bin32/drrun -- <application and args>
 ```
 
+For a 64-bit application run this instead:
+
+```
+dynamorio/bin64/drrun -- <application and args>
+```
+
 Alternatively, download [the latest standalone DynamoRIO](http://build.chromium.org/p/client.dynamorio/builds/). 
 
 # Windows
