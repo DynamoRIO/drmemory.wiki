@@ -1,6 +1,19 @@
-# Instructions on setting up and running the test suite
+# Automated Test Machines
 
-<!-- No auto-Table of Contents support! -->
+## Travis CI
+
+We have [Travis CI](https://travis-ci.org/DynamoRIO/drmemory) set up to run our test suite for every push to the repository, on (x86) Linux and Mac.  Unfortunately Travis does not support Windows.
+
+The drmemory-devs mailing list is sent email whenever there is a (non-flaky-test) failure, or when a prior failure is fixed.
+
+## CDash Dashboard
+
+We also have several of our own machines running the test suite as a scheduled job either once per day or several times per week.  The results are sent to our [CDash dashboard](http://dynamorio.org/CDash/index.php?project=DrMemory).  The drmemory-devs mailing list is sent email whenever there is a build or test failure.
+
+### Adding New CDash Machines
+
+To set up a new machine to run the test suite and report results to CDash, follow the instructions in
+the [tests/nightly.cmake](https://github.com/DynamoRIO/drmemory/blob/master/tests/nightly.cmake) file.
 
 # Test Suite
 
