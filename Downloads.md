@@ -21,3 +21,8 @@ The [1.11.0 release](https://github.com/DynamoRIO/drmemory/releases/tag/release_
   - [Dr. Memory source code (release_1.11.0.tar.gz)](https://github.com/DynamoRIO/drmemory/archive/release_1.11.0.tar.gz)
 
 The prior release was [1.10.1](https://github.com/DynamoRIO/drmemory/releases/tag/release_1.10.1).
+
+# Tutorials and talks
+
+  - [Dr. Fuzz/Dr. Memory/DynamoRIO tutorial at SecDec Nov 2016]
+(http://dynamorio.org/tutorial-secdev16.html) ([Online slides](https://docs.google.com/presentation/d/1cpOvQ16AZZ674E5EPz0H_PHFeFII1z22xof2yCKZhjI/edit?usp=sharing))
