@@ -4,7 +4,9 @@ A code review is required for any change to the central repository.  This
 is regardless of how seemingly trivial the change is!  ***All changes must
 be reviewed!***
 
-## The Review Process
+Our primary review workflow uses Rietveld and is described first. However, we are currently experimenting with GitHub pull requests, which now support rebase workflows. This is described further below.
+
+## The Review Process for Rietveld
 
 We use web-based reviews using the [Rietveld code review
 site](http://codereview.appspot.com).  We upload review requests using the python
@@ -111,6 +113,32 @@ patchset and a link to the commit in the central repository, as well as
 remove the bookkeeping about which review the current branch is associated
 with.  Thus, the next time you run `git review`, a brand-new review page
 will be created.
+
+## Alternative: Github Pull Requests
+
+An alternative review process is to use GitHub pull requests, which now directly support rebase 
+workflows and are integrated into our [continuous integration system](Test-Suite).  We have not yet created command-line tools for pull requests: they must be initiated from the GitHub web interfaces.
+
+We are still experimenting with the best workflow for pull requests.  Treating each set of modifications (each patchset, in Rietveld terms) as a separate commit in the pull request for easier side-by-side viewing by the reviewer seems the best way to go, with a final force-push at the end to squash the commits back together.
+
+To create a pull request, fork the repository into your private GitHub account, create a branch in your private repository, push your changes to that branch, and submit a pull request using the web interface from your branch back onto the upstream repository.
+
+To update your forked private repository with the latest from the upstream main repository from the command line, first add the upstream as a remote:
+
+```
+% git remote add upstream https://github.com/DynamoRIO/drmemory.git
+```
+
+And now to update:
+
+```
+% git fetch upstream
+% git checkout master
+% git rebase upstream/master
+% git push
+```
+
+Be sure to only commit to separate branches, and not to master, in the clone of your private repository.
 
 ## Review Sizes
 
