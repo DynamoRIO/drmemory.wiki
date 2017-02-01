@@ -1,8 +1,6 @@
 ﻿# Contributing to Dr. Memory
 
-We welcome contributions to Dr. Memory.  Contributors must first sign a
-[Contributor License Agreement](https://developers.google.com/open-source/cla/individual).  Send email to drmemory-users at googlegroups dot com
-expressing interest in contributing to the sources.
+We welcome contributions to Dr. Memory.  We do not require a formal contributor license agreement or transfer of copyright.  Contributions are implicitly assumed to be offered under terms of [Dr. Memory's license](https://github.com/DynamoRIO/drmemory/blob/master/license.txt).  Send email to drmemory-users at googlegroups dot com expressing interest in contributing to the sources.
 
 # Project Ideas
 
