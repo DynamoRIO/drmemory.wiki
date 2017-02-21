@@ -1,16 +1,20 @@
 # Dr. Memory Development Workflow
 
-We use a centralized rebase workflow.  We have a central repository with a
-single branch "master" and a linear history.  Developers work in local
-topical branches but commit them to the "master" branch on the central
-repository.
+We use a centralized rebase workflow for our "master" branch combined with
+feature and project branches.  Each commit destined for master is first
+pushed to a feature branch and then fast-forward-merged from there to
+master.  Larger features are similarly built from feature branches being
+fast-forward-merged into a project branch, with a later rebase from the
+project branch onto master.
 
 No local changes should be made to the local "master" branch: all changes
-should occur on a topical branch.  For simplicity, pulls and pushes are
-done directly on the topical branch, so normally the local "master" branch is
+should occur on a feature branch.  For simplicity, pulls and pushes are
+done directly on the feature branch, so normally the local "master" branch is
 rarely used.
 
-## Checking out the code
+[Code reviews use pull requests](Code-Reviews).
+
+## Getting the Code
 
 Clone the repository, either via ssh if you've set up ssh keys in your
 Github profile:
@@ -25,13 +29,20 @@ Or via https:
 git clone https://github.com/DynamoRIO/drmemory.git
 ```
 
-Now run the development setup script:
+## Configuring Author Information and Aliases
+
+Before doing anything on a fresh clone, run the development setup script:
 
 ```
 make/git/devsetup.sh
 ```
 
-## Working on a feature
+Additionally, make sure that your full name is listed in the `Name` field at https://github.com/settings/profile and that a legitimate email address that represents you is set as your primary Github address at https://github.com/settings/emails.  Those two fields will be used for the author line for pull requests when they are squash-and-merged into master.  You must also uncheck `Keep my email address private` in the email settings page.
+
+## Working on a Small Feature or Bug Fix
+
+Small features or bug fixes, i.e., those that will become a single commit
+in the master branch, use "feature branches".
 
 Ensure origin is up to date:
 
@@ -39,95 +50,45 @@ Ensure origin is up to date:
 git fetch origin
 ```
 
-Then create a new branch for the feature or project, called a "topical"
-branch.  Replace "topical" here with a name of your choice:
+Then create a new branch for the feature or bug fix, called a "feature"
+branch.  Replace "NNNN" with the issue number and "myfeature" with a name of your choice following the naming conventions below:
 
 ```
-git checkout --track -b topical origin/master
+git newbranch iNNNN-myfeature
 ```
 
-If you've run the development setup script, you can shorten this to:
+Now perform your work in the feature branch, committing locally.
 
-```
-git newbranch topical
-```
+## Branch Naming Conventions
 
-Now perform your work in the topical branch, committing locally.
+For a small feature or bug fix, the name should start with the issue number prefixed by `i`, followed by a dash, followed by a short description.  For example, `i2172-maps-parsing` or `i2157-reattach`.  If there is no filed issue, use the `iX-` prefix.  For example, `iX-fix-readme-typo`.
+
+Although often a feature branch is short-lived, sometimes experimental work is not able to be finished immediately and there is value in sharing the code so that others can pick up on it.  This is the logic behind using descriptive names for feature branches.
+
+For a major project branch (see below), the name should start with `project-`.  For example, `project-mac64` or `project-powerpc`.
 
 ## Merging upstream changes
 
-To bring upstream changes into your local topical branch:
-
-```
-git pull --rebase
-git submodule update
-```
-
-If you've run the development setup script, you don't need the `--rebase`
-argument, and you can use the alias `pullall` to perform both steps at
-once:
+To bring upstream changes into your local feature branch prior to pushing
+the branch for review, use a rebase plus submodule update:
 
 ```
 git pullall
 ```
 
-## Requesting a code review
-
-If you've run the development setup script, you can request a code review
-for the changes on the current branch by executing:
+After you've shared the branch for review, it is fine to not bother to update to master prior to the final merge, relying on Github's Update Branch button at the time of the merge.  If you do need to update for some local testing, it's best to use a merge rather
+than a rebase to avoid losing history in the pull request.  Don't worry about merge commits in feature branches: they'll be removed in the final squash-and-fast-forward-merge step onto master.  We would like `git pullall` to automatically detect a shared branch and do a merge in that case, but that's not in place today (see DynamoRIO's [issue 2192](https://github.com/DynamoRIO/dynamorio/issues/2192)), so you'll need to run:
 
 ```
-git review
+git pull --no-rebase
+git submodule update
 ```
 
-The review script will ask you for the email address of the reviewer.  You
-can pass it directly via `-r`:
+If you've pressed the Github button to update the feature branch with changes from master, and you now want to add a commit to your local branch (or have already added one), you want to pull from the feature branch rather than master and you want to rebase, so:
 
 ```
-git review -r john.doe@emails.r.us
-```
-
-After making and committing changes in response to review comments, you can
-upload a new patchset for the review by simply running `git review` again.
-The script will query you for a summary of the new patchset.  This can be
-passed directly via the `-s` flag:
-
-```
-git review -s "Addressed reviewer concerns"
-```
-
-See the [Code Review page](Code-Reviews) for more information on the review
-process.
-
-## Pushing local changes upstream
-
-Once the code in your topical branch has been reviewed, passed the test
-suite, and is ready to commit upstream, you can push it by running this
-command while on the topical branch:
-
-```
-git push origin HEAD:master
-```
-
-If you've run the development setup script, you can shorten this to:
-
-```
-git dcommit
-```
-
-If you're using `git review`, you should also use `git dcommit` in order to
-update the review page with the commit hash and to remove the marker in the
-current branch that points at that particular review page.
-
-## Deleting a topical branch
-
-Once you've pushed your changes upstream, you can delete your topical
-branch with these commands (substituting your branch's name for "topical"):
-
-```
-git checkout master
-git pull --rebase
-git branch -d topical
+git pull origin iXXXX-myfeature
+git submodule update
 ```
 
 ## Submodule rollback
@@ -135,7 +96,7 @@ git branch -d topical
 Be careful with submodules when pulling upstream changes.  If a submodule
 was modified upstream and only a `git pull` is run without a subsequent
 `git submodule update`, that upstream change will be reverted upon the next
-`git push`.  Please use the `pullall` alias as described below to avoid
+`git push`.  Please use the `pullall` alias to avoid
 accidentally clobbering submodule changes.
 
 We do have a pre-commit hook in place that will warn you if you try to roll
@@ -159,7 +120,40 @@ git checkout 0c81acfc9aaea949e6f6ecfe0b4157c06a014dda
 
 For more details, see [UpdatingDR](UpdatingDR).
 
-## Splitting up a feature branch
+## Requesting a Code Review and Merging to Master
+
+Code reviews are requested by pushing the feature branch to Github and then
+creating a pull request onto master.  See [code review details
+here](Code-Reviews).  Merges to master occur only via pull request.
+
+## Deleting a Feature Branch
+
+Once your changes have been merged into master, you can delete your feature
+branch with these commands (substituting your branch's name for "feature"):
+
+```
+git checkout master
+git pullall
+git branch -d feature
+```
+
+## Checking Out an Existing Feature Branch
+
+You can check out an existing feature branch `iNNNN-name` via:
+
+```
+git fetch origin
+git checkout iNNNN-name
+```
+
+This is equivalent to:
+
+```
+git fetch origin
+git checkout -b iNNNN-name remotes/origin/iNNNN-name
+```
+
+## Splitting Up a Feature Branch
 
 If you want to split off the first commit or two from a feature branch and
 you issue a command like this:
@@ -168,8 +162,8 @@ you issue a command like this:
 git checkout -b tocheckin 35d4e9c87de22ec9b3a8a110cae2d83821c88ee0
 ```
 
-The `tocheckin` branch will not be a tracking branch, and thus the `git
-dcommit` will not work.  You'll need to issue this command:
+The `tocheckin` branch will not be a tracking branch.  You'll need to issue
+this command:
 
 ```
 git branch --set-upstream-to=origin/master tocheckin
@@ -182,7 +176,24 @@ once with:
 git split tocheckin 35d4e9c87de22ec9b3a8a110cae2d83821c88ee0
 ```
 
-## Useful aliases
+## Project Branches
+
+For larger features that will end up as multiple commits to master, project
+branches are used.  The workflow for adding small features to the project
+branch mirror the workflow described above, substituting the project branch
+for master.  Once the project is ready to be merged into master, the
+project branch is rebased onto the master branch via a pull request.
+
+When updating project branches with the latest changes from master, be sure to merge rather than rebase, to avoid rewriting history in a shared branch.  Once the project branch is ready to be merged into master, the merge commits need to be removed before creating the final pull request.  This can be done by creating a new branch and cherry-picking the commits to be rebased onto master.
+
+It is also possible to stage large features as multiple incremental commits
+that are each merged into master.  For work shared among multiple
+developers, or work spanning long periods of time, or highly experimental
+work, we prefer using project branches, to provide visibility into ongoing
+projects and to enable other developers to try out new code or contribute
+to new projects.
+
+## Useful Aliases
 
 Some potentially useful aliases that are not in the development setup
 script include the common tasks of looking at the log of changes versus the
@@ -197,3 +208,10 @@ And looking at the full diff versus the remote master:
 ```
 git config alias.ddiff "diff origin/master.."
 ```
+
+## No Merge Commits on Master
+
+Our workflow uses fast-forward-merge and rebase when merging into the
+master branch.  We do not want any merge commits on master or on project
+branches: we want a nice clean line of history.  Merge commits on feature
+branches are fine as they will disappear upon merging into master.
