@@ -128,7 +128,8 @@ pull request page and add comments to the code as part of a Github review,
 including comments on individual lines.  An email will be sent with these
 comments.  You should view the comments, address them in your code, and
 reply to each comment on the review site (typically by saying "Done" if you
-agree with the request and have made the change in your code).
+agree with the request and have made the change in your code).  Please read
+and reply to every comment.
 
 Reply to comments individually at the point in the code view where they
 appear.  Do not simply reply at the top level, as such comments are more
@@ -145,6 +146,8 @@ Then push the new commit to the pull request:
 ```
 git review
 ```
+
+Do not use a force push to change the history of the shared branch!  Use a new, separate commit.
 
 The final squash-and-merge step will squash these additional commits with the original to make a single commit that will be fast-forward-merged into master (see below for more details).
 
@@ -165,15 +168,17 @@ let Github do the update at the final step before merging into master.
 
 Only once the reviewer marks the proposed code changes as accepted and all
 of the continuous integration tests pass can the change be merged into
-master.  If you have merge priviliges, when performing the
+master.  If you have merge privileges, when performing the
 squash-and-merge, be sure to edit the final commit message (after pressing
 the squash-and-merge button, Github presents the final message in an edit
 box) to create a clean description of the commit without the messy
 incremental steps from the multiple commits fixing small issues during the
-review process.  Especially be sure to remove *all* commit message titles
+review process.  (You can resize the edit box by dragging the control in the
+bottom right.)  Especially be sure to remove *all* commit message titles
 from the body of the final squash-and-merge message, as the commit title is
 in a separate edit box (and defaults to the title of the first commit, so
-update it as well if the title changed during review).
+update it as well if the title changed during review).  Also be sure to avoid
+truncation of the commit title, as Github likes to replace the end with "...".
 
 Leave in place the pointer to the pull request, which Github automatically
 adds to the end of the commit message title, in parentheses, for its
