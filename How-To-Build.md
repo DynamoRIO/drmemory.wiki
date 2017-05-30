@@ -35,9 +35,7 @@ on Windows.  Since Dr. Memory also builds DynamoRIO, you can follow the
 
 ## Compiler
 
-For the compiler, install either Visual Studio 2013, Visual Studio 2012, Visual Studio 2010, Visual Studio 2008,
-Visual Studio 2005, or
-the Vista SDK (6.1.6000).  We have never tested building from within the
+For the compiler, install either Visual Studio 2013 or Visual Studio 2012.  We have never tested building from within the
 Visual Studio IDE, but it should work (CMake can generate Visual Studio
 project files as well as Makefiles).  If you try it, please update these
 instructions.  From the command line, set up the path and environment
