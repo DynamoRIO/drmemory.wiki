@@ -35,7 +35,7 @@ on Windows.  Since Dr. Memory also builds DynamoRIO, you can follow the
 
 ## Compiler
 
-For the compiler, install either Visual Studio 2013 or Visual Studio 2012.  We have never tested building from within the
+For the compiler, install Visual Studio 2013.  We have never tested building from within the
 Visual Studio IDE, but it should work (CMake can generate Visual Studio
 project files as well as Makefiles).  If you try it, please update these
 instructions.  From the command line, set up the path and environment
@@ -68,7 +68,7 @@ symsrv.dll with the CMake variable SYMSRV_DLL.
 ## CMake
 
 You need CMake for Windows (*not* for Cygwin, as we need to pass paths with
-drive letters to our compiler), at least version 2.8.10.1, but **not version 3.x** (we do not yet support CMake 3.x).  You can download a
+drive letters to our compiler), at least version 2.8.10.1.  You can download a
 binary installation here:
 
   http://www.cmake.org/cmake/resources/software.html
