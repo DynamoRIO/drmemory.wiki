@@ -1,6 +1,6 @@
 # Packages Available for Download
 
-Official Dr. Memory packages are hosted as [GitHub releases](https://github.com/DynamoRIO/drmemory/releases).  For more recent bug fixes and features prior to the next official release, [per-commit builds are available](Latest-Build) (for Windows, these are self-extracting archives for portable/local installation: no installer is built) for recent commits.
+Official Dr. Memory packages are hosted as [GitHub releases](https://github.com/DynamoRIO/drmemory/releases).  For more recent bug fixes and features prior to the next official release, [weekly builds are available](Latest-Build) (for Windows, these are self-extracting archives for portable/local installation: no installer is built) for recent commits.
 
 ## Direct Download Links
 
