@@ -4,9 +4,9 @@ Official Dr. Memory packages are hosted as [GitHub releases](https://github.com/
 
 ## Direct Download Links
 
-The [2.0.0 Release Candidate](https://github.com/DynamoRIO/drmemory/releases/tag/release_2.0.0_rc2), with 64-bit uninitialized read support:
+The [2.0.1 release](https://github.com/DynamoRIO/drmemory/releases/tag/release_2.0.1), with 64-bit uninitialized read support:
 
-  - [Dr. Memory for Linux (DrMemory-Linux-2.0.0-RC2.tar.gz)](https://github.com/DynamoRIO/drmemory/releases/download/release_2.0.0_rc2/DrMemory-Linux-2.0.0-RC2.tar.gz)
+  - [Dr. Memory for Linux (DrMemory-Linux-2.0.1-2.tar.gz)](https://github.com/DynamoRIO/drmemory/releases/download/release_2.0.1/DrMemory-Linux-2.0.1-2.tar.gz)
 
   - Windows will be available soon.
 
