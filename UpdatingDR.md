@@ -25,10 +25,4 @@ trunk/CMakeLists.txt (use the patchlevel printed by `cmake .`).
 
 Now run the Dr. Memory test suite **with an embedded DR, not with an already-built DR** to ensure it's happy with the updated DR.
 
-Finally:
-
-```
-git dcommit
-```
-
-In the log message state to which version you're updating DR, and why (typically to pull in a certain bug fix or new feature).
+In your commit log message state to which version you're updating DR, and why (typically to pull in a certain bug fix or new feature).
