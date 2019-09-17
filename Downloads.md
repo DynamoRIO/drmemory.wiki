@@ -12,7 +12,7 @@ The [2.2.0 release](https://github.com/DynamoRIO/drmemory/releases/tag/release_2
 
   - [Dr. Memory for Linux (DrMemory-Linux-2.2.0-1.tar.gz)](https://github.com/DynamoRIO/drmemory/releases/download/release_2.2.0/DrMemory-Linux-2.2.0-1.tar.gz)
 
-  - [Dr. Memory for Mac -- Alpha Release (DrMemory-MacOS-2.2.1-alpha.tar.gz)](https://github.com/DynamoRIO/drmemory/releases/download/release_2.2.1_alpha/DrMemory-MacOS-2.2.1-alpha.tar.gz)
+  - [Dr. Memory for Mac -- alpha release (DrMemory-MacOS-2.2.1-alpha.tar.gz)](https://github.com/DynamoRIO/drmemory/releases/download/release_2.2.1_alpha/DrMemory-MacOS-2.2.1-alpha.tar.gz)
 
 The prior [2.1.0 release](https://github.com/DynamoRIO/drmemory/releases/tag/release_2.1.0), with 64-bit uninitialized read support for Linux and Windows, and Windows auto-syscall-generation:
 
