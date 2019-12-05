@@ -56,7 +56,7 @@ For a 64-bit application run this instead:
 dynamorio/bin64/drrun -- <application and args>
 ```
 
-Alternatively, download [the latest standalone DynamoRIO](http://build.chromium.org/p/client.dynamorio/builds/). 
+Alternatively, download [the latest standalone DynamoRIO](https://github.com/DynamoRIO/dynamorio/wiki/Downloads). 
 
 # Windows
 
