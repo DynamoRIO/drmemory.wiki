@@ -8,7 +8,66 @@ After releasing an official release, we leave the major.minor unchanged.  Even i
 
 For DRMF, users must perform dependence checks only versus either an official release or the very latest development version.  This allows us to release a bugfix version X.Y.1 and not have users who depend on that bugfix be confused by a development version X.Y.NNNN that does not have the fix yet has a higher version number.
 
-# Setup for Building Release Packages
+# Steps for Publishing a New Release
+
+## Sanity Testing
+
+It is a good idea to perform some sanity tests on all platforms beyond what our CI tests to catch issues before a new release.  Minimal tests on each platform include:
+
+- Installing from the .msi installer
+- Verifying that all of the Start Menu links work properly
+- Verifying that Dr. Memory is added to the user's path
+- Dragging calc.exe onto the Dr. Memory desktop icon (on Win10, drag notepad instead as calc is launched via service)
+- Installing from the zip file
+- Running something like tests/free.exe from the cygwin and cmd command line
+- Ensure installer set up as a Visual Studio External Tool.  Try running on a sample project that contains bugs.  Try to test this with as many versions of Visual Studio ({2005, 2008, 2010, 2012, 2013} x {Professional, Express}) as possible.
+- Run drstrace: `drstrace -- calc` and look at the log file
+- Run symquery: `symquery -e free.exe -s main`
+
+## Commit the Version and Changelist Changes
+
+Update the following in the code and commit the change:
+
++ Update `VERSION_NUMBER_DEFAULT`
++ Potentially update `DynamoRIO_VERSION_REQUIRED`
++ Potentially update `DRMF_VERSION_DEFAULT`
++ Update the release changelist.
+
+## Trigger a Package Build
+
+To create a new build:
+
+1. Go to the Actions tab for the DynamoRIO/drmemory repository.
+2. Click on "ci-package" on the list of workflows on the left.
+3. Click on "Run workflow" on the right.
+4. Select the branch.
+5. Fill in the version number.  For a test build or periodic build (i.e., not an official new-version-number release), use the current version major.minor and the date-based patchlevel.  The patchlevel can be found from CMake's configuration output by running `cmake .`:
+```
+-- Dr. Memory version number: 2.3.18609
+```
+For the build number, start at 0 for any given version number and add 1 for each attempt to produce a successful build.  If the build number is 0 it is not appended to the version number.
+
+Wait for the workflow to finish.  It should create a new tag, a new Release, upload 4 binary packages to the Release, and update the online documentation.
+
+## Verify Package and Documentation Uploads
+
+Double-check that all binary package files were uploaded to the new release on Github, and double-check that the documentation was pushed to http://dynamorio.org/drmemory_docs/.
+
+## Update the Release Description
+
+Once the build is finished and posted to https://github.com/DynamoRIO/drmemory/releases, edit the description to list the highlights of the new release. You can use markdown to make a bulleted list.
+
+## Update Downloads.wiki
+
+Make a new list of direct links for the new version.
+
+## Add a New Changelist Section
+
+Update the changelist in release.dox: create a new entry for the next release.
+
+# Old Instructions for Locally Building Packages
+
+## Setup for Building Release Packages
 
 First, set up a symlink or NTFS junction such that the source path to Dr. Memory looks "professional", for the replace_malloc frames.  For example, here is what I did on Windows:
 
@@ -37,7 +96,7 @@ On Windows, we prefer our WIX-based MSI installer over the older NSIS installer.
 
 To instead build an NSIS-based installer, ensure you have NSIS installed with large string support so that the installer will be properly built.  Configure status lines will indicate this. See [the build instructions](How-To-Build#other-tools) for more information.
 
-# Building Candidate Packages
+## Building Candidate Packages
 
 Build using package.cmake, and ensure your drmemory_package sources are up to date.  On Windows:
 
@@ -77,21 +136,7 @@ ctest -V -S /drmemory_package/package.cmake,drmem_only\;32_only\;build=2\;cachea
 
 Increment the build number for each RC.
 
-# Sanity Checks
-
-Minimal tests on each platform include:
-
-- Installing from the .msi installer
-- Verifying that all of the Start Menu links work properly
-- Verifying that Dr. Memory is added to the user's path
-- Dragging calc.exe onto the Dr. Memory desktop icon (on Win10, drag notepad instead as calc is launched via service)
-- Installing from the zip file
-- Running something like tests/free.exe from the cygwin and cmd command line
-- Ensure installer set up as a Visual Studio External Tool.  Try running on a sample project that contains bugs.  Try to test this with as many versions of Visual Studio ({2005, 2008, 2010, 2012, 2013} x {Professional, Express}) as possible.
-- Run drstrace: `drstrace -- calc` and look at the log file
-- Run symquery: `symquery -e free.exe -s main`
-
-# Tag and Post
+## Tag and Post
 
 Tag the release point:
 
@@ -106,7 +151,6 @@ Update Downloads.wiki.
 
 Then commit to the top-level CMakeLists.txt (yes, *after* the tag) to update the line that sets `VERSION_NUMBER_DEFAULT`, potentially the lines that set `DynamoRIO_VERSION_REQUIRED` and `DRMF_VERSION_DEFAULT`, and the release changelist.
 
-# Update Documentation
+## Update Documentation
 
-Update the online docs, though only I have access to drmemory.org
-currently.
+Update the online docs.
