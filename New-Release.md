@@ -31,6 +31,7 @@ Update the following in the code and commit the change:
 + Update `VERSION_NUMBER_DEFAULT`
 + Potentially update `DynamoRIO_VERSION_REQUIRED`
 + Potentially update `DRMF_VERSION_DEFAULT`
++ Update the default version number in `ci-package.yml`
 + Update the release changelist.
 
 ## Trigger a Package Build
